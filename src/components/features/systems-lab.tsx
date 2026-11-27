@@ -412,10 +412,10 @@ export function SystemsLab() {
 
       <div className="container-wide">
         <SectionHeading
-          number="04"
-          label="Interactive Lab"
+          number="03"
+          label="Scene 03 / Interactive Workbench"
           title="Systems & Shell"
-          description="Explore backend execution blueprints or query portfolio metadata via the interactive shell."
+          description="Simulate backend execution flows or query verified portfolio metadata via the interactive shell."
         />
 
         {/* Mode Switcher */}

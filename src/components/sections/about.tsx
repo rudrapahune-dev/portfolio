@@ -13,10 +13,10 @@ export function About() {
     <section id="about" className="section-padding relative border-b border-[var(--border-subtle)] overflow-hidden">
       <div className="container-wide relative z-10">
         <SectionHeading
-          number="02"
-          label="Profile & Philosophy"
-          title="Engineering Mindset"
-          description="Building reliable software systems by understanding computation from first principles."
+          number="04"
+          label="Scene 04 / Authentic Identity"
+          title="About & Engineering Focus"
+          description="AI & Data Science engineering student at YCCE Nagpur — learning through building real software."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

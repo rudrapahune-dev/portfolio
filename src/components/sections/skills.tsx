@@ -12,10 +12,10 @@ export function Skills() {
     <section id="skills" className="section-padding relative border-b border-[var(--border-subtle)]">
       <div className="container-wide">
         <SectionHeading
-          number="05"
-          label="Technical Matrix"
+          number="02"
+          label="Scene 03 / Technical World"
           title="Stack & Documentation"
-          description="Select any technology to open its official specification and documentation."
+          description="A curated technical inventory. Select any node to inspect its official documentation."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">

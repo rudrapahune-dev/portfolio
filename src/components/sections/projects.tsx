@@ -49,9 +49,9 @@ export function Projects() {
       <div className="container-wide">
         <SectionHeading
           number="01"
-          label="Selected Work"
+          label="Scene 02 / Selected Work"
           title="Featured Engineering"
-          description="Production-grade architecture, full-stack AI pipelines, and interactive technical systems."
+          description="An interactive case study of Intervia alongside live system architecture exploration."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

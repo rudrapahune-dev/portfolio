@@ -16,10 +16,10 @@ export function Timeline() {
     <section id="experience" className="section-padding relative border-b border-[var(--border-subtle)]">
       <div className="container-wide">
         <SectionHeading
-          number="03"
+          number="04.5"
           label="Chronology"
-          title="Milestones & Growth"
-          description="A structured timeline of computer science foundations, backend systems, and applied AI."
+          title="Milestones & Learning"
+          description="Foundations in computer science, backend development, databases, and applied AI."
         />
 
         <div className="border-t border-[var(--border-subtle)]">

@@ -2,25 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========== Cinematic Dark Architectural Palette (V3) ========== */
-/* Primary: #020403 | Secondary Dark: #141413 | Warm Brown: #5F2E1B */
-/* Muted Teal: #1A2324 | Primary Text: #F4F2ED | Secondary Text: #A5A5A5 | White: #FFFFFF */
+/* ========== Spatial Architectural Palette ========== */
+/* Background: #020403 | Surface: #141413 | Warm Accent: #5F2E1B */
+/* Secondary Env: #1A2324 | Primary Text: #F4F2ED | Muted: #929292 | Highlight: #A1A1A1 */
 
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
   --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Light Mode (Optional toggle — Warm Alabaster & Charcoal) */
+  /* Light Mode (Optional theme switch — Warm Editorial) */
   --background: #F4F2ED;
   --foreground: #141413;
-  --surface: #FFFFFF;
-  --surface-secondary: #E6E3DC;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-secondary: rgba(230, 227, 220, 0.85);
   --surface-teal: #E4E9E9;
   --border: #141413;
   --border-subtle: rgba(20, 20, 19, 0.14);
   --border-warm: rgba(95, 46, 27, 0.45);
   --muted: #5C5C59;
+  --highlight: #3D3D3B;
   --accent: #5F2E1B;
   --accent-light: #5F2E1B;
   --accent-secondary: #1A2324;
@@ -30,20 +31,21 @@
 }
 
 .dark {
-  /* Primary Cinematic Dark Identity */
+  /* Primary Spatial Dark Identity */
   --background: #020403;
   --foreground: #F4F2ED;
-  --surface: #141413;
-  --surface-secondary: #1A2324;
+  --surface: rgba(20, 20, 19, 0.82);
+  --surface-secondary: rgba(26, 35, 36, 0.72);
   --surface-teal: #1A2324;
   --border: #F4F2ED;
   --border-subtle: rgba(244, 242, 237, 0.12);
   --border-warm: rgba(95, 46, 27, 0.75);
-  --muted: #A5A5A5;
+  --muted: #929292;
+  --highlight: #A1A1A1;
   --accent: #5F2E1B;
   --accent-light: #B86B4B;
   --accent-secondary: #1A2324;
-  --input-bg: #0A0C0B;
+  --input-bg: rgba(2, 4, 3, 0.85);
   --input-text: #F4F2ED;
   --input-border: rgba(244, 242, 237, 0.18);
 }
@@ -77,8 +79,14 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.032;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Ensure readability when optional light theme is toggled */
+html.light main,
+html.light footer {
+  background-color: rgba(244, 242, 237, 0.95);
 }
 
 /* ========== Selection & Scrollbar ========== */
@@ -92,11 +100,11 @@ body::before {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: #020403;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: rgba(146, 146, 146, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -117,6 +125,8 @@ body::before {
 .arch-panel {
   background-color: var(--surface);
   border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -164,6 +174,7 @@ body::before {
   font-size: 0.875rem;
   letter-spacing: -0.01em;
   border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(6px);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 44px;
 }
@@ -210,12 +221,13 @@ body::before {
   color: var(--foreground);
   text-decoration: none;
   cursor: pointer;
+  backdrop-filter: blur(6px);
   transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-index-item:hover {
   border-color: var(--accent-light);
-  background-color: var(--surface-teal);
+  background-color: var(--surface-secondary);
   transform: translateX(4px);
 }
 
@@ -233,7 +245,7 @@ input, textarea, select {
 
 input::placeholder, textarea::placeholder {
   color: var(--muted) !important;
-  opacity: 0.7 !important;
+  opacity: 0.72 !important;
 }
 
 input:focus, textarea:focus {

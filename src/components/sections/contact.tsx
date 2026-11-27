@@ -52,10 +52,10 @@ export function Contact() {
     <section id="contact" className="section-padding relative border-b border-[var(--border-subtle)] bg-surface/40">
       <div className="container-wide">
         <SectionHeading
-          number="06"
-          label="Get In Touch"
+          number="05"
+          label="Scene 05 / Final Transmission"
           title="Initiate Contact"
-          description="Available for backend engineering collaborations, AI systems research, and software opportunities."
+          description="Open to engineering collaborations, software internships, and technical conversations."
         />
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
