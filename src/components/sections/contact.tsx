@@ -127,9 +127,6 @@ export function Contact() {
                 <h4 className="font-heading font-semibold text-lg text-foreground">
                   Direct Dispatch
                 </h4>
-                <span className="font-mono text-[11px] text-[var(--accent-light)] font-semibold uppercase tracking-wider">
-                  Resend API
-                </span>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
