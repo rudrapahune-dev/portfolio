@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, Terminal } from "lucide-react";
 import { personalInfo } from "@/config/portfolio";
@@ -228,10 +229,13 @@ export function Hero() {
               className="relative bg-surface border border-[#CBCBCB] dark:border-[#CBCBCB]/30 p-2.5 sm:p-3 shadow-sm"
             >
               <div className="relative aspect-[4/4.4] sm:aspect-[4/4.2] overflow-hidden bg-surface-secondary">
-                <img
-                  src="/images/hero-monochrome.jpg"
-                  alt="Monochromatic brutalist concrete architectural geometry"
-                  className="w-full h-full object-cover grayscale contrast-110 transition-transform duration-700 hover:scale-[1.03]"
+                <Image
+                  src="/images/rudra-pahune.jpg"
+                  alt="Rudra Pahune — AI and Data Science Engineering Student and Software Developer"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-[50%_28%] grayscale-[20%] contrast-[1.04] transition-transform duration-700 hover:scale-[1.02]"
                 />
                 {/* Subtle Ink gradient scrim at bottom for crisp legibility */}
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#4A4A4A]/90 via-[#4A4A4A]/40 to-transparent pointer-events-none" />
@@ -254,7 +258,7 @@ export function Hero() {
 
               {/* Architectural corner index markers */}
               <div className="flex items-center justify-between pt-2.5 px-1 font-mono text-[10px] text-muted uppercase tracking-[0.15em]">
-                <span>Fig. 01 — Spatial Study</span>
+                <span>Fig. 01 — Rudra Pahune</span>
                 <span className="text-[#6D8196]">Ink Wash / #4A4A4A</span>
               </div>
             </motion.div>

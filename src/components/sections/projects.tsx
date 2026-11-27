@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   Github,
@@ -111,27 +112,33 @@ export function Projects() {
               </div>
 
               {/* Stage Viewport */}
-              <div className="relative aspect-[16/10] bg-surface-secondary overflow-hidden">
+              <div className="relative aspect-[16/10] bg-[#0e0e0e] overflow-hidden">
                 {activeView === "visual" && (
-                  <div className="relative w-full h-full group">
-                    <img
-                      src="/images/project-monochrome.jpg"
-                      alt="Intervia architectural geometric visualization"
-                      className="w-full h-full object-cover grayscale contrast-105 transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A4A4A]/90 via-[#4A4A4A]/25 to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#FFFFE3]">
-                      <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBCBCB] block mb-1">
-                          Flagship System
-                        </span>
-                        <p className="font-heading font-bold text-xl sm:text-2xl tracking-tight">
-                          Intervia — AI Technical Interview Engine
-                        </p>
+                  <div className="w-full h-full flex flex-col group">
+                    {/* Restrained Browser Window Bar */}
+                    <div className="flex items-center justify-between px-3.5 py-2 bg-[#4A4A4A] border-b border-[#CBCBCB]/20 shrink-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#CBCBCB]/50" />
+                        <span className="w-2 h-2 rounded-full bg-[#CBCBCB]/50" />
+                        <span className="w-2 h-2 rounded-full bg-[#CBCBCB]/50" />
                       </div>
-                      <span className="font-mono text-[11px] uppercase tracking-widest border border-[#CBCBCB]/50 px-2.5 py-1 hidden sm:inline-block">
-                        2026
+                      <span className="font-mono text-[10px] text-[#FFFFE3]/80 tracking-wider">
+                        intervia.app — AI Interview Simulator
                       </span>
+                      <span className="font-mono text-[9px] text-[#CBCBCB] uppercase tracking-widest hidden sm:inline">
+                        Live UI
+                      </span>
+                    </div>
+
+                    {/* Full Uncropped Interface Screenshot */}
+                    <div className="relative flex-1 w-full overflow-hidden bg-[#0c0c0c]">
+                      <Image
+                        src="/projects/intervia.png"
+                        alt="Intervia AI-powered technical interview simulator interface"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.018]"
+                      />
                     </div>
                   </div>
                 )}
