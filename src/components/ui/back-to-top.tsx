@@ -22,7 +22,7 @@ export function BackToTop() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-20 sm:right-24 z-[75] w-11 h-11 flex items-center justify-center bg-surface border border-foreground/25 text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-colors duration-200"
+          className="fixed bottom-6 right-20 sm:right-24 z-[75] w-11 h-11 flex items-center justify-center bg-surface border border-[#CBCBCB] dark:border-[#CBCBCB]/35 text-foreground hover:bg-[#6D8196] hover:text-[#FFFFE3] hover:border-[#6D8196] transition-colors duration-200 cursor-pointer"
           aria-label="Back to top"
           title="Back to top"
         >

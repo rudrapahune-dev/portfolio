@@ -49,7 +49,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding relative border-b border-foreground/15">
+    <section id="contact" className="section-padding relative border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-[#CBCBCB]/15 dark:bg-[#4A4A4A]/20">
       <div className="container-wide">
         <SectionHeading
           number="06"
@@ -82,10 +82,10 @@ export function Contact() {
                 className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Github className="w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
+                  <Github className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
                   GitHub
                 </span>
-                <span className="text-xs text-muted group-hover:text-foreground flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
                   @rudrapahune-dev <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
@@ -97,10 +97,10 @@ export function Contact() {
                 className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Linkedin className="w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
+                  <Linkedin className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
                   LinkedIn
                 </span>
-                <span className="text-xs text-muted group-hover:text-foreground flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
                   Rudra Pahune <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
@@ -110,10 +110,10 @@ export function Contact() {
                 className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Mail className="w-4 h-4 text-muted group-hover:text-foreground transition-colors" />
+                  <Mail className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
                   Email
                 </span>
-                <span className="text-xs text-muted group-hover:text-foreground flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
                   rudrapahune@gmail.com <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
@@ -127,7 +127,7 @@ export function Contact() {
                 <h4 className="font-heading font-semibold text-lg text-foreground">
                   Direct Dispatch
                 </h4>
-                <span className="font-mono text-[11px] text-muted uppercase tracking-wider">
+                <span className="font-mono text-[11px] text-[#6D8196] font-semibold uppercase tracking-wider">
                   Resend API
                 </span>
               </div>

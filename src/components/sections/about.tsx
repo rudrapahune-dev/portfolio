@@ -27,24 +27,24 @@ export function About() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 space-y-8"
           >
-            {/* Academic Spec Block */}
-            <div className="p-6 bg-surface border border-foreground/20 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-foreground/15 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                <span className="flex items-center gap-2 text-foreground font-medium">
-                  <GraduationCap className="w-4 h-4" />
+            {/* Academic Spec Block (Ink-grounded dark surface) */}
+            <div className="p-6 bg-[#4A4A4A] text-[#FFFFE3] border border-[#4A4A4A] dark:border-[#CBCBCB]/30 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#CBCBCB]/25 font-mono text-[11px] uppercase tracking-[0.16em] text-[#CBCBCB]">
+                <span className="flex items-center gap-2 text-[#FFFFE3] font-medium">
+                  <GraduationCap className="w-4 h-4 text-[#6D8196]" />
                   Education
                 </span>
                 <span>2025 — {personalInfo.education.expectedGraduation}</span>
               </div>
 
               <div className="space-y-1.5">
-                <h3 className="font-heading font-bold text-lg text-foreground leading-snug">
+                <h3 className="font-heading font-bold text-lg text-[#FFFFE3] leading-snug">
                   {personalInfo.education.degree}
                 </h3>
-                <p className="text-sm text-muted">
+                <p className="text-sm text-[#CBCBCB]">
                   {personalInfo.education.institution}
                 </p>
-                <p className="font-mono text-[11px] text-muted pt-1">
+                <p className="font-mono text-[11px] text-[#CBCBCB]/80 pt-1">
                   {personalInfo.education.location}
                 </p>
               </div>
@@ -93,9 +93,9 @@ export function About() {
             </div>
 
             {/* Minimal 2x2 Architectural Principles Strip */}
-            <div className="pt-6 border-t border-foreground/15 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="pt-6 border-t border-[#CBCBCB] dark:border-[#CBCBCB]/25 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <span className="font-mono text-[11px] text-muted uppercase tracking-[0.16em] block mb-1.5">
+                <span className="font-mono text-[11px] text-[#6D8196] font-semibold uppercase tracking-[0.16em] block mb-1.5">
                   01 / Backend First
                 </span>
                 <p className="text-sm text-foreground/85 leading-relaxed">
@@ -103,7 +103,7 @@ export function About() {
                 </p>
               </div>
               <div>
-                <span className="font-mono text-[11px] text-muted uppercase tracking-[0.16em] block mb-1.5">
+                <span className="font-mono text-[11px] text-[#6D8196] font-semibold uppercase tracking-[0.16em] block mb-1.5">
                   02 / Applied Intelligence
                 </span>
                 <p className="text-sm text-foreground/85 leading-relaxed">

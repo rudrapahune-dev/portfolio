@@ -108,7 +108,7 @@ function renderInline(text: string) {
       return (
         <code
           key={i}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-background border border-foreground/20 font-mono text-[11px] font-bold text-foreground"
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/30 font-mono text-[11px] font-bold text-foreground"
         >
           {token.slice(1, -1)}
         </code>
@@ -139,7 +139,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
   };
 
   return (
-    <div className="my-2 rounded-none border border-foreground/20 overflow-hidden bg-[#0B0C0A] text-[#F3F0E7] font-mono text-xs shadow-sm">
+    <div className="my-2 rounded-none border border-[#CBCBCB] dark:border-[#CBCBCB]/30 overflow-hidden bg-[#0B0C0A] text-[#F3F0E7] font-mono text-xs shadow-sm">
       <div className="flex items-center justify-between px-3 py-1.5 bg-[#141512] border-b border-white/10 text-[11px] text-[#A3A39A]">
         <span className="flex items-center gap-1.5 text-foreground font-bold">
           <Terminal className="w-3 h-3" />
@@ -295,25 +295,25 @@ export function AiChat() {
 
   return (
     <>
-      {/* Floating launcher trigger with Electric Cobalt accent */}
+      {/* Floating launcher trigger with Slate Blue accent */}
       <motion.button
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.2, type: "spring", stiffness: 220, damping: 20 }}
         onClick={() => setIsOpen(true)}
         className={cn(
-          "fixed bottom-6 right-6 z-[80] group flex items-center gap-2.5 px-5 py-3 rounded-none shadow-[4px_4px_0px_#222222] transition-all duration-300",
-          "bg-foreground text-background font-mono font-bold border-2 border-foreground",
-          "hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#222222] hover:border-foreground",
+          "fixed bottom-6 right-6 z-[80] group flex items-center gap-2.5 px-5 py-3 rounded-none shadow-[4px_4px_0px_#4A4A4A] transition-all duration-300",
+          "bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] font-mono font-bold border-2 border-foreground",
+          "hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#4A4A4A] hover:border-foreground",
           isOpen && "pointer-events-none opacity-0 scale-90"
         )}
         aria-label="Open Rudra's AI Assistant"
       >
         <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-foreground opacity-75" />
-          <span className="relative inline-flex rounded-none h-2.5 w-2.5 bg-foreground" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-[#6D8196] opacity-75" />
+          <span className="relative inline-flex rounded-none h-2.5 w-2.5 bg-[#6D8196]" />
         </span>
-        <Bot className="w-4 h-4 group-hover:text-foreground transition-colors" />
+        <Bot className="w-4 h-4 group-hover:text-[#6D8196] transition-colors" />
         <span className="text-xs uppercase tracking-wider font-extrabold">
           Ask AI
         </span>
@@ -332,22 +332,22 @@ export function AiChat() {
               "inset-0 sm:inset-auto sm:bottom-6 sm:right-6",
               "w-full sm:w-[440px] h-full sm:h-[640px] sm:max-h-[85vh]",
               "rounded-none sm:rounded-none border-2 border-foreground",
-              "bg-surface text-foreground shadow-[8px_8px_0px_#222222] overflow-hidden"
+              "bg-surface text-foreground shadow-[8px_8px_0px_#4A4A4A] overflow-hidden"
             )}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-foreground/20 bg-background select-none">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background select-none">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="p-2 rounded-none bg-foreground text-background flex-shrink-0">
-                  <Sparkles className="w-4 h-4 text-foreground" />
+                <div className="p-2 rounded-none bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] flex-shrink-0">
+                  <Sparkles className="w-4 h-4 text-[#6D8196]" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-heading font-extrabold text-foreground truncate">
                       Rudra&apos;s AI Assistant
                     </h3>
-                    <span className="hidden xs:inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[9px] font-mono font-bold bg-foreground text-background">
-                      <span className="w-1.5 h-1.5 rounded-none bg-foreground animate-pulse" />
+                    <span className="hidden xs:inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[9px] font-mono font-bold bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A]">
+                      <span className="w-1.5 h-1.5 rounded-none bg-[#6D8196] animate-pulse" />
                       LIVE
                     </span>
                   </div>
@@ -383,7 +383,7 @@ export function AiChat() {
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-surface">
               {messages.length === 0 && (
                 <div className="text-center pt-3 pb-2 animate-fade-in">
-                  <div className="w-12 h-12 mx-auto mb-3.5 rounded-none bg-foreground text-background flex items-center justify-center border border-foreground shadow-[3px_3px_0px_var(--foreground)]">
+                  <div className="w-12 h-12 mx-auto mb-3.5 rounded-none bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] flex items-center justify-center border border-foreground shadow-[3px_3px_0px_var(--foreground)]">
                     <Bot className="w-6 h-6 text-foreground" />
                   </div>
                   <h4 className="text-base font-heading font-extrabold text-foreground mb-1">
@@ -403,7 +403,7 @@ export function AiChat() {
                         <button
                           key={q}
                           onClick={() => sendMessage(q)}
-                          className="w-full text-left px-3.5 py-2 rounded-none border border-foreground/20 text-xs text-foreground bg-background hover:border-foreground hover:text-foreground transition-all duration-150 flex items-center justify-between group shadow-2xs hover:shadow-[2px_2px_0px_var(--foreground)]"
+                          className="w-full text-left px-3.5 py-2 rounded-none border border-[#CBCBCB] dark:border-[#CBCBCB]/30 text-xs text-foreground bg-background hover:border-foreground hover:text-foreground transition-all duration-150 flex items-center justify-between group shadow-2xs hover:shadow-[2px_2px_0px_var(--foreground)]"
                         >
                           <span className="truncate font-sans font-medium">{q}</span>
                           <ArrowUpRight className="w-3 h-3 text-muted group-hover:text-foreground transition-colors ml-2 flex-shrink-0" />
@@ -432,11 +432,11 @@ export function AiChat() {
                     )}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="flex-shrink-0 w-7 h-7 rounded-none bg-foreground text-background flex items-center justify-center mt-1">
+                      <div className="flex-shrink-0 w-7 h-7 rounded-none bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] flex items-center justify-center mt-1">
                         <Bot className="w-3.5 h-3.5 text-foreground" />
                       </div>
                     ) : (
-                      <div className="flex-shrink-0 w-7 h-7 rounded-none bg-background border border-foreground/30 flex items-center justify-center mt-1 text-foreground">
+                      <div className="flex-shrink-0 w-7 h-7 rounded-none bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/35 flex items-center justify-center mt-1 text-foreground">
                         <User className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -445,8 +445,8 @@ export function AiChat() {
                       className={cn(
                         "relative group px-4 py-3 rounded-none",
                         msg.role === "user"
-                          ? "bg-foreground text-background font-medium rounded-tr-xs shadow-xs"
-                          : "bg-background border border-foreground/20 text-foreground rounded-tl-xs shadow-xs"
+                          ? "bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] font-medium rounded-tr-xs shadow-xs"
+                          : "bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/30 text-foreground rounded-tl-xs shadow-xs"
                       )}
                     >
                       {msg.role === "assistant" ? (
@@ -496,10 +496,10 @@ export function AiChat() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-start gap-2.5"
                 >
-                  <div className="flex-shrink-0 w-7 h-7 rounded-none bg-foreground text-background flex items-center justify-center">
+                  <div className="flex-shrink-0 w-7 h-7 rounded-none bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] flex items-center justify-center">
                     <Bot className="w-3.5 h-3.5 text-foreground" />
                   </div>
-                  <div className="px-4 py-3 rounded-none rounded-tl-xs bg-background border border-foreground/20 shadow-xs">
+                  <div className="px-4 py-3 rounded-none rounded-tl-xs bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/30 shadow-xs">
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-none bg-foreground animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -522,7 +522,7 @@ export function AiChat() {
                     <button
                       onClick={handleRetry}
                       disabled={isLoading}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-foreground text-background hover:opacity-85 text-[11px] font-medium transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] hover:opacity-85 text-[11px] font-medium transition-colors"
                     >
                       <RefreshCw className="w-3 h-3" />
                       Retry question
@@ -537,7 +537,7 @@ export function AiChat() {
             {/* Input form supporting Enter to send & Shift+Enter for newline */}
             <form
               onSubmit={handleSubmit}
-              className="p-3 sm:p-3.5 border-t border-foreground/20 bg-background"
+              className="p-3 sm:p-3.5 border-t border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background"
             >
               <div className="flex items-end gap-2">
                 <textarea
@@ -548,7 +548,7 @@ export function AiChat() {
                   onKeyDown={handleKeyDown}
                   placeholder="Ask any question... (Enter to send, Shift+Enter for newline)"
                   maxLength={1000}
-                  className="flex-1 px-4 py-2.5 rounded-none border border-foreground/30 bg-surface text-foreground text-xs sm:text-sm font-sans placeholder:text-muted focus:outline-none focus:border-foreground transition-colors resize-none max-h-32 min-h-[42px]"
+                  className="flex-1 px-4 py-2.5 rounded-none border border-[#CBCBCB] dark:border-[#CBCBCB]/35 bg-surface text-foreground text-xs sm:text-sm font-sans placeholder:text-muted focus:outline-none focus:border-foreground transition-colors resize-none max-h-32 min-h-[42px]"
                 />
                 <button
                   type="submit"
@@ -557,7 +557,7 @@ export function AiChat() {
                   className={cn(
                     "p-2.5 rounded-none transition-all flex items-center justify-center font-bold min-h-[42px] min-w-[42px]",
                     input.trim() && !isLoading
-                      ? "bg-foreground text-background hover:opacity-90 shadow-[2px_2px_0px_#222222] cursor-pointer"
+                      ? "bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] hover:opacity-90 shadow-[2px_2px_0px_#4A4A4A] cursor-pointer"
                       : "bg-foreground/20 text-muted cursor-not-allowed opacity-50"
                   )}
                 >

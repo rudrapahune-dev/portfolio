@@ -29,13 +29,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 16 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-foreground/25 shadow-2xl z-10 p-6 sm:p-10 space-y-7 text-foreground font-sans"
+          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-[#CBCBCB] dark:border-[#CBCBCB]/30 shadow-2xl z-10 p-6 sm:p-10 space-y-7 text-foreground font-sans"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-foreground/15 pb-6">
+          <div className="flex items-start justify-between gap-4 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 pb-6">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-2.5 font-mono text-[11px] uppercase tracking-[0.14em]">
                 <span className="text-muted">{project.category}</span>
-                <span className="px-2.5 py-0.5 bg-foreground text-background font-medium">
+                <span className="px-2.5 py-0.5 bg-[#6D8196] text-[#FFFFE3] font-medium">
                   {project.status}
                 </span>
               </div>
@@ -45,7 +45,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
             <button
               onClick={onClose}
-              className="p-2.5 border border-foreground/20 hover:bg-foreground hover:text-background text-foreground transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+              className="p-2.5 border border-[#CBCBCB] dark:border-[#CBCBCB]/30 hover:bg-foreground hover:text-background text-foreground transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -62,7 +62,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
           </div>
 
-          <div className="space-y-2.5 p-5 bg-background border border-foreground/15">
+          <div className="space-y-2.5 p-5 bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/25">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-foreground font-semibold flex items-center gap-2">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>Problem Statement &amp; Motivation</span>
@@ -81,7 +81,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {project.tech.map((t) => (
                 <span
                   key={t}
-                  className="px-3 py-1 text-xs font-mono border border-foreground/20 bg-background text-foreground"
+                  className="px-3 py-1 text-xs font-mono border border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background text-foreground"
                 >
                   {t}
                 </span>
@@ -97,7 +97,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <ul className="grid sm:grid-cols-2 gap-2.5">
                 {project.features.map((feat, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-sm text-foreground/85">
-                    <CheckCircle2 className="w-4 h-4 text-foreground shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#6D8196] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </li>
                 ))}

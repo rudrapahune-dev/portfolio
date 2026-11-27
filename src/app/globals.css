@@ -2,49 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========== Strict Monochromatic Art Direction Tokens ========== */
+/* ========== Combination 8 — Ink Wash Colour System ========== */
+/* Ink: #4A4A4A | Stone: #CBCBCB | Ivory: #FFFFE3 | Slate Blue: #6D8196 */
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
   --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Light Mode: Tertiary #F8F8F8 Canvas, White #FFFFFF Surfaces, #222222 Primary Ink, #7B7B7B Secondary */
-  --background: #F8F8F8;
-  --foreground: #222222;
-  --surface: #FFFFFF;
-  --surface-secondary: #EFEFEF;
-  --surface-elevated: #FFFFFF;
-  --border: #222222;
-  --border-subtle: rgba(34, 34, 34, 0.14);
-  --border-focus: #222222;
-  --muted: #7B7B7B;
-  --muted-foreground: #7B7B7B;
-  --accent: #222222;
-  --accent-secondary: #7B7B7B;
-  --accent-muted: rgba(34, 34, 34, 0.05);
-  --input-bg: #FFFFFF;
-  --input-text: #222222;
-  --input-border: rgba(34, 34, 34, 0.25);
+  --ink: #4A4A4A;
+  --stone: #CBCBCB;
+  --ivory: #FFFFE3;
+  --slate-blue: #6D8196;
+
+  /* Light Mode (Default Ink Wash) */
+  --background: #FFFFE3;
+  --foreground: #4A4A4A;
+  --surface: #FFFFF2;
+  --surface-secondary: rgba(203, 203, 203, 0.28);
+  --border: #4A4A4A;
+  --border-subtle: #CBCBCB;
+  --border-focus: #6D8196;
+  --muted: #6A6A6A;
+  --muted-foreground: #6A6A6A;
+  --accent: #6D8196;
+  --accent-secondary: #4A4A4A;
+  --accent-muted: rgba(109, 129, 150, 0.1);
+  --input-bg: #FFFFF2;
+  --input-text: #4A4A4A;
+  --input-border: #CBCBCB;
 }
 
 .dark {
-  /* Dark Mode: Deep Monochrome Charcoal & Crisp White */
-  --background: #161616;
-  --foreground: #F8F8F8;
-  --surface: #222222;
-  --surface-secondary: #2B2B2B;
-  --surface-elevated: #282828;
-  --border: #F8F8F8;
-  --border-subtle: rgba(248, 248, 248, 0.14);
-  --border-focus: #FFFFFF;
-  --muted: #969696;
-  --muted-foreground: #969696;
-  --accent: #FFFFFF;
-  --accent-secondary: #969696;
-  --accent-muted: rgba(248, 248, 248, 0.07);
-  --input-bg: #222222;
-  --input-text: #FFFFFF;
-  --input-border: rgba(248, 248, 248, 0.24);
+  /* Dark Mode (Inverted Ink Wash) */
+  --background: #303030;
+  --foreground: #FFFFE3;
+  --surface: #4A4A4A;
+  --surface-secondary: #3D3D3D;
+  --border: #FFFFE3;
+  --border-subtle: rgba(203, 203, 203, 0.28);
+  --border-focus: #6D8196;
+  --muted: #CBCBCB;
+  --muted-foreground: #CBCBCB;
+  --accent: #6D8196;
+  --accent-secondary: #FFFFE3;
+  --accent-muted: rgba(109, 129, 150, 0.22);
+  --input-bg: #4A4A4A;
+  --input-text: #FFFFE3;
+  --input-border: rgba(203, 203, 203, 0.4);
 }
 
 /* ========== Base Reset & Smooth Scroll ========== */
@@ -69,21 +73,21 @@ body {
   transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtle Architectural Film Grain Overlay */
+/* Subtle Architectural Paper / Film Grain Overlay */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.028;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 /* ========== Selection & Scrollbar ========== */
 ::selection {
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: #6D8196;
+  color: #FFFFE3;
 }
 
 ::-webkit-scrollbar {
@@ -95,36 +99,35 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: #CBCBCB;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
+  background: #6D8196;
 }
 
 /* ========== Focus Styles ========== */
 :focus-visible {
-  outline: 1.5px solid var(--foreground);
+  outline: 1.5px solid #6D8196;
   outline-offset: 3px;
 }
 
-/* ========== Architectural & Editorial Surfaces ========== */
+/* ========== Architectural Surfaces ========== */
 .arch-surface {
   background-color: var(--surface);
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .arch-surface:hover {
-  border-color: var(--foreground);
+  border-color: #6D8196;
 }
 
-/* Subtle CSS 3D Stage */
 .perspective-stage {
   perspective: 1200px;
 }
 
-/* Tactile Architectural Buttons */
+/* Tactile Ink Wash Buttons */
 .arch-btn-primary {
   position: relative;
   display: inline-flex;
@@ -132,22 +135,35 @@ body::before {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1.75rem;
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: #4A4A4A;
+  color: #FFFFE3;
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: -0.01em;
-  border: 1px solid var(--foreground);
+  border: 1px solid #4A4A4A;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 44px;
   overflow: hidden;
 }
 
 .arch-btn-primary:hover {
-  background-color: transparent;
-  color: var(--foreground);
+  background-color: #6D8196;
+  border-color: #6D8196;
+  color: #FFFFE3;
   transform: translateY(-2px);
+}
+
+.dark .arch-btn-primary {
+  background-color: #FFFFE3;
+  color: #4A4A4A;
+  border-color: #FFFFE3;
+}
+
+.dark .arch-btn-primary:hover {
+  background-color: #6D8196;
+  border-color: #6D8196;
+  color: #FFFFE3;
 }
 
 .arch-btn-secondary {
@@ -169,9 +185,15 @@ body::before {
 }
 
 .arch-btn-secondary:hover {
-  border-color: var(--foreground);
+  border-color: #6D8196;
+  color: #6D8196;
   background-color: var(--surface);
   transform: translateY(-2px);
+}
+
+.dark .arch-btn-secondary:hover {
+  color: #FFFFE3;
+  border-color: #6D8196;
 }
 
 /* Editorial Animated Underline Link */
@@ -187,7 +209,7 @@ body::before {
   bottom: -2px;
   width: 100%;
   height: 1px;
-  background-color: currentColor;
+  background-color: #6D8196;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -214,7 +236,7 @@ body::before {
 }
 
 .skill-index-item:hover {
-  border-color: var(--foreground);
+  border-color: #6D8196;
   transform: translateX(4px);
 }
 
@@ -227,7 +249,7 @@ input, textarea, select {
   color: var(--input-text) !important;
   background-color: var(--input-bg) !important;
   border: 1px solid var(--input-border) !important;
-  caret-color: var(--foreground) !important;
+  caret-color: #6D8196 !important;
 }
 
 input::placeholder, textarea::placeholder {
@@ -236,7 +258,7 @@ input::placeholder, textarea::placeholder {
 }
 
 input:focus, textarea:focus {
-  border-color: var(--foreground) !important;
+  border-color: #6D8196 !important;
   outline: none !important;
 }
 
@@ -250,7 +272,7 @@ textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
   box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
   transition: background-color 5000s ease-in-out 0s;
-  caret-color: var(--foreground) !important;
+  caret-color: #6D8196 !important;
 }
 
 /* ========== Section Spacing ========== */

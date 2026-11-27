@@ -59,10 +59,10 @@ export function Hero() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-foreground/15 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
         >
           <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 bg-foreground animate-pulse-subtle" />
+            <span className="w-2 h-2 bg-[#6D8196] animate-pulse-subtle" />
             <span className="text-foreground font-medium">{siteConfig.status.message}</span>
           </div>
           <div className="flex items-center gap-4">
@@ -112,7 +112,7 @@ export function Hero() {
               transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center gap-2.5 font-mono text-xs sm:text-sm uppercase tracking-[0.12em]"
             >
-              <span className="text-muted">Focus /</span>
+              <span className="text-[#6D8196] font-semibold">Focus /</span>
               <div className="relative inline-block h-6 overflow-hidden min-w-[230px]">
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -225,7 +225,7 @@ export function Hero() {
               animate={{ clipPath: "inset(0% 0 0 0)", opacity: 1 }}
               transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               style={canTilt ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
-              className="relative bg-surface border border-foreground/20 p-2.5 sm:p-3 shadow-sm"
+              className="relative bg-surface border border-[#CBCBCB] dark:border-[#CBCBCB]/30 p-2.5 sm:p-3 shadow-sm"
             >
               <div className="relative aspect-[4/4.4] sm:aspect-[4/4.2] overflow-hidden bg-surface-secondary">
                 <img
@@ -233,20 +233,20 @@ export function Hero() {
                   alt="Monochromatic brutalist concrete architectural geometry"
                   className="w-full h-full object-cover grayscale contrast-110 transition-transform duration-700 hover:scale-[1.03]"
                 />
-                {/* Subtle gradient scrim at bottom for crisp legibility */}
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#222222]/85 via-[#222222]/35 to-transparent pointer-events-none" />
+                {/* Subtle Ink gradient scrim at bottom for crisp legibility */}
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#4A4A4A]/90 via-[#4A4A4A]/40 to-transparent pointer-events-none" />
 
                 {/* Layered 3D Floating Caption */}
                 <div
-                  className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase"
+                  className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-[#FFFFE3] font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase"
                   style={canTilt ? { transform: "translateZ(20px)" } : undefined}
                 >
                   <div>
-                    <span className="block text-white/60 text-[9px]">Discipline</span>
+                    <span className="block text-[#CBCBCB] text-[9px]">Discipline</span>
                     <span className="font-semibold">Systems &amp; Applied AI</span>
                   </div>
                   <div className="text-right">
-                    <span className="block text-white/60 text-[9px]">Institution</span>
+                    <span className="block text-[#CBCBCB] text-[9px]">Institution</span>
                     <span className="font-semibold">YCCE / Class of 2029</span>
                   </div>
                 </div>
@@ -255,7 +255,7 @@ export function Hero() {
               {/* Architectural corner index markers */}
               <div className="flex items-center justify-between pt-2.5 px-1 font-mono text-[10px] text-muted uppercase tracking-[0.15em]">
                 <span>Fig. 01 — Spatial Study</span>
-                <span>Mono / #222222</span>
+                <span className="text-[#6D8196]">Ink Wash / #4A4A4A</span>
               </div>
             </motion.div>
           </div>
@@ -269,7 +269,7 @@ export function Hero() {
         transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full mt-14 md:mt-20"
       >
-        <div className="w-full h-px bg-foreground/15 origin-left" />
+        <div className="w-full h-px bg-[#CBCBCB] dark:bg-[#CBCBCB]/25 origin-left" />
       </motion.div>
     </section>
   );

@@ -87,7 +87,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 left-0 right-0 z-[90] transition-all duration-300",
           scrolled
-            ? "bg-background/90 backdrop-blur-md border-b border-foreground/15 py-3"
+            ? "bg-background/92 backdrop-blur-md border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 py-3"
             : "bg-transparent py-5"
         )}
       >
@@ -126,7 +126,7 @@ export function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-foreground"
+                        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#6D8196]"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
                       />
                     )}
@@ -139,7 +139,7 @@ export function Navbar() {
             <div className="flex items-center gap-1.5 sm:gap-2.5">
               <button
                 onClick={triggerCommandPalette}
-                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-foreground/15 bg-surface/60 text-muted hover:text-foreground hover:border-foreground/40 transition-colors font-mono text-[11px] cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-surface text-muted hover:text-[#6D8196] hover:border-[#6D8196] transition-colors font-mono text-[11px] cursor-pointer"
                 title="Open Command Palette (Ctrl/Cmd + K)"
                 aria-label="Open Command Palette"
               >
@@ -152,7 +152,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="hidden sm:inline-flex p-2 text-muted hover:text-foreground transition-colors"
+                className="hidden sm:inline-flex p-2 text-muted hover:text-[#6D8196] transition-colors"
                 title="GitHub @rudrapahune-dev"
               >
                 <Github className="w-4 h-4" />
@@ -163,7 +163,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="hidden sm:inline-flex p-2 text-muted hover:text-foreground transition-colors"
+                className="hidden sm:inline-flex p-2 text-muted hover:text-[#6D8196] transition-colors"
                 title="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4" />
@@ -171,16 +171,16 @@ export function Navbar() {
 
               <button
                 onClick={toggleTheme}
-                className="p-2 text-muted hover:text-foreground transition-colors cursor-pointer"
+                className="p-2 text-muted hover:text-[#6D8196] transition-colors cursor-pointer"
                 aria-label="Toggle theme"
-                title="Toggle Monochrome Light/Dark"
+                title="Toggle Ink Wash Light/Dark"
               >
                 {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
 
               <button
                 onClick={() => scrollTo("#contact")}
-                className="hidden xs:inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background font-mono text-[11px] font-medium uppercase tracking-[0.12em] border border-foreground hover:bg-transparent hover:text-foreground transition-colors cursor-pointer"
+                className="hidden xs:inline-flex items-center gap-1.5 px-4 py-2 bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#FFFFE3] dark:text-[#4A4A4A] font-mono text-[11px] font-medium uppercase tracking-[0.12em] border border-[#4A4A4A] dark:border-[#FFFFE3] hover:bg-[#6D8196] hover:border-[#6D8196] hover:text-[#FFFFE3] dark:hover:bg-[#6D8196] dark:hover:border-[#6D8196] dark:hover:text-[#FFFFE3] transition-colors cursor-pointer"
               >
                 <span>Inquire</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

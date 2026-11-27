@@ -11,9 +11,10 @@ module.exports = {
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
-        primary: '#222222',
-        secondary: '#7B7B7B',
-        tertiary: '#F8F8F8',
+        ink: '#4A4A4A',
+        stone: '#CBCBCB',
+        ivory: '#FFFFE3',
+        slatewash: '#6D8196',
         accent: {
           DEFAULT: 'var(--accent)',
           secondary: 'var(--accent-secondary)',

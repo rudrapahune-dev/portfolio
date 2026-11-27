@@ -68,14 +68,14 @@ export function Projects() {
               className="relative bg-surface border border-foreground/20 overflow-hidden"
             >
               {/* Top Interactive View Switcher Bar */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-foreground/15 bg-background/60 font-mono text-[11px]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-background/80 font-mono text-[11px]">
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setActiveView("visual")}
                     className={cn(
                       "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
                       activeView === "visual"
-                        ? "bg-foreground text-background font-medium"
+                        ? "bg-[#6D8196] text-[#FFFFE3] font-medium"
                         : "text-muted hover:text-foreground"
                     )}
                   >
@@ -86,7 +86,7 @@ export function Projects() {
                     className={cn(
                       "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
                       activeView === "room"
-                        ? "bg-foreground text-background font-medium"
+                        ? "bg-[#6D8196] text-[#FFFFE3] font-medium"
                         : "text-muted hover:text-foreground"
                     )}
                   >
@@ -97,7 +97,7 @@ export function Projects() {
                     className={cn(
                       "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
                       activeView === "architecture"
-                        ? "bg-foreground text-background font-medium"
+                        ? "bg-[#6D8196] text-[#FFFFE3] font-medium"
                         : "text-muted hover:text-foreground"
                     )}
                   >
@@ -105,7 +105,7 @@ export function Projects() {
                   </button>
                 </div>
 
-                <span className="hidden sm:inline text-muted uppercase tracking-[0.15em]">
+                <span className="hidden sm:inline text-[#6D8196] font-medium uppercase tracking-[0.15em]">
                   {featured.status}
                 </span>
               </div>
@@ -119,17 +119,17 @@ export function Projects() {
                       alt="Intervia architectural geometric visualization"
                       className="w-full h-full object-cover grayscale contrast-105 transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#222222]/85 via-[#222222]/20 to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#4A4A4A]/90 via-[#4A4A4A]/25 to-transparent" />
+                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#FFFFE3]">
                       <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 block mb-1">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBCBCB] block mb-1">
                           Flagship System
                         </span>
                         <p className="font-heading font-bold text-xl sm:text-2xl tracking-tight">
                           Intervia — AI Technical Interview Engine
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] uppercase tracking-widest border border-white/40 px-2.5 py-1 hidden sm:inline-block">
+                      <span className="font-mono text-[11px] uppercase tracking-widest border border-[#CBCBCB]/50 px-2.5 py-1 hidden sm:inline-block">
                         2026
                       </span>
                     </div>
@@ -137,23 +137,23 @@ export function Projects() {
                 )}
 
                 {activeView === "room" && (
-                  <div className="w-full h-full p-5 sm:p-7 bg-[#222222] text-[#F8F8F8] font-mono text-xs flex flex-col justify-between">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/15">
-                      <span className="text-white/70 uppercase tracking-widest text-[10px]">
+                  <div className="w-full h-full p-5 sm:p-7 bg-[#4A4A4A] text-[#FFFFE3] font-mono text-xs flex flex-col justify-between">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#CBCBCB]/25">
+                      <span className="text-[#CBCBCB] uppercase tracking-widest text-[10px]">
                         intervia.session // round-01
                       </span>
-                      <span className="px-2 py-0.5 border border-white/25 text-[10px] uppercase">
+                      <span className="px-2 py-0.5 bg-[#6D8196] text-[#FFFFE3] text-[10px] uppercase">
                         OTP Verified
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto py-3">
-                      <div className="border border-white/15 p-3.5 bg-white/[0.03] space-y-2">
-                        <span className="text-[10px] text-white/55 uppercase tracking-wider flex items-center gap-1.5">
-                          <Terminal className="w-3 h-3" />
+                      <div className="border border-[#CBCBCB]/25 p-3.5 bg-black/15 space-y-2">
+                        <span className="text-[10px] text-[#CBCBCB] uppercase tracking-wider flex items-center gap-1.5">
+                          <Terminal className="w-3 h-3 text-[#6D8196]" />
                           Code Workspace
                         </span>
-                        <pre className="text-[11px] text-white/90 leading-relaxed overflow-x-auto">
+                        <pre className="text-[11px] text-[#FFFFE3]/90 leading-relaxed overflow-x-auto">
 {`function solve(nums, target) {
   const seen = new Map();
   for (let i = 0; i < nums.length; i++) {
@@ -164,21 +164,21 @@ export function Projects() {
 }`}
                         </pre>
                       </div>
-                      <div className="border border-white/15 p-3.5 bg-white/[0.03] flex flex-col justify-between space-y-2">
-                        <span className="text-[10px] text-white/55 uppercase tracking-wider">
+                      <div className="border border-[#CBCBCB]/25 p-3.5 bg-black/15 flex flex-col justify-between space-y-2">
+                        <span className="text-[10px] text-[#CBCBCB] uppercase tracking-wider">
                           AI Interviewer Prompt
                         </span>
-                        <p className="text-[11px] text-white/85 leading-relaxed font-sans">
+                        <p className="text-[11px] text-[#FFFFE3]/90 leading-relaxed font-sans">
                           &ldquo;Good O(n) hash map approach. How would you adapt memory allocation if the input array were streamed over a distributed socket?&rdquo;
                         </p>
-                        <div className="text-[10px] text-white/50 pt-2 border-t border-white/10 flex justify-between">
+                        <div className="text-[10px] text-[#CBCBCB] pt-2 border-t border-[#CBCBCB]/20 flex justify-between">
                           <span>Latency: 184ms</span>
                           <span>Voice Mode: In Progress</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-[10px] text-white/50 flex items-center justify-between pt-2 border-t border-white/10">
+                    <div className="text-[10px] text-[#CBCBCB] flex items-center justify-between pt-2 border-t border-[#CBCBCB]/20">
                       <span>PostgreSQL + Prisma Persisted</span>
                       <span>Adaptive Difficulty Loop</span>
                     </div>
@@ -187,24 +187,24 @@ export function Projects() {
 
                 {activeView === "architecture" && (
                   <div className="w-full h-full p-6 sm:p-8 bg-surface text-foreground flex flex-col justify-between">
-                    <div className="flex items-center justify-between border-b border-foreground/15 pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                    <div className="flex items-center justify-between border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                       <span>System Architecture Blueprint</span>
-                      <span>REST + ACID Persistence</span>
+                      <span className="text-[#6D8196]">REST + ACID Persistence</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-4">
-                      <div className="p-4 border border-foreground/20 bg-background space-y-1.5">
-                        <span className="font-mono text-[10px] text-muted uppercase">01 / Client</span>
+                      <div className="p-4 border border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background space-y-1.5">
+                        <span className="font-mono text-[10px] text-[#6D8196] uppercase">01 / Client</span>
                         <p className="font-heading font-bold text-sm">React + Framer Motion</p>
                         <p className="text-xs text-muted">Interactive coding room &amp; real-time state.</p>
                       </div>
-                      <div className="p-4 border border-foreground bg-foreground text-background space-y-1.5">
-                        <span className="font-mono text-[10px] opacity-70 uppercase">02 / API Core</span>
+                      <div className="p-4 border border-[#4A4A4A] bg-[#4A4A4A] text-[#FFFFE3] space-y-1.5">
+                        <span className="font-mono text-[10px] text-[#CBCBCB] uppercase">02 / API Core</span>
                         <p className="font-heading font-bold text-sm">Node.js + Express</p>
-                        <p className="text-xs opacity-80">6-digit OTP auth, session guards &amp; AI eval.</p>
+                        <p className="text-xs text-[#CBCBCB]">6-digit OTP auth, session guards &amp; AI eval.</p>
                       </div>
-                      <div className="p-4 border border-foreground/20 bg-background space-y-1.5">
-                        <span className="font-mono text-[10px] text-muted uppercase flex items-center gap-1">
+                      <div className="p-4 border border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background space-y-1.5">
+                        <span className="font-mono text-[10px] text-[#6D8196] uppercase flex items-center gap-1">
                           <Database className="w-3 h-3" /> 03 / Data
                         </span>
                         <p className="font-heading font-bold text-sm">PostgreSQL + Prisma</p>
@@ -212,7 +212,7 @@ export function Projects() {
                       </div>
                     </div>
 
-                    <div className="font-mono text-[11px] text-muted border-t border-foreground/15 pt-3 flex items-center justify-between">
+                    <div className="font-mono text-[11px] text-muted border-t border-[#CBCBCB] dark:border-[#CBCBCB]/25 pt-3 flex items-center justify-between">
                       <span>End-to-End Type Safety</span>
                       <span>Modular REST Controllers</span>
                     </div>
@@ -231,7 +231,7 @@ export function Projects() {
             className="lg:col-span-5 space-y-6"
           >
             <div>
-              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-2">
+              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#6D8196] mb-2">
                 <span>Case Study 01</span>
                 <span>/</span>
                 <span>{featured.category}</span>
@@ -253,7 +253,7 @@ export function Projects() {
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                 {featured.features.slice(0, 5).map((feat, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/85">
-                    <Check className="w-3.5 h-3.5 text-foreground shrink-0 mt-1" />
+                    <Check className="w-3.5 h-3.5 text-[#6D8196] shrink-0 mt-1" />
                     <span>{feat}</span>
                   </li>
                 ))}

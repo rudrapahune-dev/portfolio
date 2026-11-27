@@ -31,7 +31,7 @@ export function SectionHeading({
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-muted font-medium block mb-2.5"
+              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#6D8196] font-semibold block mb-2.5"
             >
               {displayLabel}
             </motion.span>
@@ -60,13 +60,13 @@ export function SectionHeading({
         )}
       </div>
 
-      {/* Animated Hairline Rule */}
+      {/* Animated Stone Hairline Rule */}
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full h-px bg-foreground/20 origin-left"
+        className="w-full h-px bg-[#CBCBCB] dark:bg-[#CBCBCB]/30 origin-left"
       />
     </div>
   );

@@ -37,7 +37,7 @@ export function Timeline() {
                   <span className="font-mono text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                     {item.year}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6D8196] font-semibold">
                     {typeLabels[item.type] || item.type}
                   </span>
                 </div>

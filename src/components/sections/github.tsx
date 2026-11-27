@@ -69,12 +69,12 @@ export function GitHubSection() {
   };
 
   return (
-    <section id="github" className="px-5 sm:px-8 lg:px-12 py-16 md:py-20 border-b border-foreground/15 bg-surface/40">
+    <section id="github" className="px-5 sm:px-8 lg:px-12 py-16 md:py-20 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-[#CBCBCB]/20 dark:bg-[#4A4A4A]/35">
       <div className="max-w-7xl mx-auto">
         {/* Compact Header Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-foreground/15">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6D8196] font-semibold block mb-2">
               Open Source Index / Live GitHub Feed
             </span>
             <div className="flex items-center gap-3 flex-wrap">
