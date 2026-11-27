@@ -2,10 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Github, Linkedin, ArrowUpRight, Command } from "lucide-react";
+import { Menu, X, Github, Linkedin, ArrowUpRight, Command } from "lucide-react";
 import { navItems } from "@/config/portfolio";
 import { siteConfig } from "@/config/site";
-import { useTheme } from "@/providers/theme-provider";
 import { editorialEase } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +12,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -166,15 +164,6 @@ export function Navbar() {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-
-              <button
-                onClick={toggleTheme}
-                className="p-2 text-muted hover:text-foreground transition-colors cursor-pointer"
-                aria-label="Toggle theme"
-                title="Toggle Dark / Light Theme"
-              >
-                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
 
               <button
                 onClick={() => scrollTo("#contact")}

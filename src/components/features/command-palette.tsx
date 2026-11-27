@@ -14,12 +14,9 @@ import {
   Linkedin,
   Bot,
   Download,
-  Sun,
-  Moon,
   Command,
   Terminal,
 } from "lucide-react";
-import { useTheme } from "@/providers/theme-provider";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +34,6 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { theme, toggleTheme } = useTheme();
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -146,17 +142,6 @@ export function CommandPalette() {
         },
       },
       {
-        id: "theme",
-        label: `Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`,
-        icon: theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />,
-        category: "Preferences",
-        action: () => {
-          toggleTheme();
-          setIsOpen(false);
-        },
-        keywords: ["dark", "light", "mode", "toggle"],
-      },
-      {
         id: "ai",
         label: "Open Personal AI Assistant",
         icon: <Bot className="w-4 h-4" />,
@@ -168,7 +153,7 @@ export function CommandPalette() {
         keywords: ["chat", "assistant", "ask", "ai", "twin"],
       },
     ],
-    [theme, toggleTheme]
+    []
   );
 
   const filtered = useMemo(() => {

@@ -11,27 +11,7 @@
   --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
   --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Light Mode (Optional theme switch — Warm Editorial) */
-  --background: #F4F2ED;
-  --foreground: #141413;
-  --surface: rgba(255, 255, 255, 0.9);
-  --surface-secondary: rgba(230, 227, 220, 0.85);
-  --surface-teal: #E4E9E9;
-  --border: #141413;
-  --border-subtle: rgba(20, 20, 19, 0.14);
-  --border-warm: rgba(95, 46, 27, 0.45);
-  --muted: #5C5C59;
-  --highlight: #3D3D3B;
-  --accent: #5F2E1B;
-  --accent-light: #5F2E1B;
-  --accent-secondary: #1A2324;
-  --input-bg: #FFFFFF;
-  --input-text: #141413;
-  --input-border: rgba(20, 20, 19, 0.22);
-}
-
-.dark {
-  /* Primary Spatial Dark Identity */
+  /* Locked Spatial Dark Identity */
   --background: #020403;
   --foreground: #F4F2ED;
   --surface: rgba(20, 20, 19, 0.82);
@@ -58,18 +38,18 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: var(--background);
+  background-color: #020403;
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   position: relative;
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Subtle Architectural Film Grain Overlay */
@@ -81,12 +61,6 @@ body::before {
   z-index: 90;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Ensure readability when optional light theme is toggled */
-html.light main,
-html.light footer {
-  background-color: rgba(244, 242, 237, 0.95);
 }
 
 /* ========== Selection & Scrollbar ========== */

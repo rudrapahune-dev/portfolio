@@ -1,6 +1,5 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { ThemeProvider } from "@/providers/theme-provider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -46,10 +45,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#020403" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F2ED" },
-  ],
+  themeColor: "#020403",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,7 +60,7 @@ export default function RootLayout({
     <html
       lang="en"
       className="dark"
-      suppressHydrationWarning
+      style={{ colorScheme: "dark" }}
     >
       <head>
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -75,8 +72,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-background font-sans antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen bg-[#020403] text-[#F4F2ED] font-sans antialiased">
+        {children}
       </body>
     </html>
   );
