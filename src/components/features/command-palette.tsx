@@ -83,7 +83,10 @@ export function CommandPalette() {
         label: "Launch Interactive Terminal",
         icon: <Terminal className="w-4 h-4" />,
         category: "Navigation",
-        action: () => scrollTo("terminal"),
+        action: () => {
+          window.dispatchEvent(new CustomEvent("switch-lab-tab", { detail: "terminal" }));
+          scrollTo("architecture");
+        },
         keywords: ["shell", "bash", "cli"],
       },
       {
@@ -123,7 +126,7 @@ export function CommandPalette() {
       {
         id: "linkedin",
         label: "Open LinkedIn Profile (Rudra Pahune)",
-        icon: <Linkedin className="w-4 h-4 text-[#0077B5]" />,
+        icon: <Linkedin className="w-4 h-4" />,
         category: "Direct Profiles",
         action: () => {
           window.open(siteConfig.links.linkedin, "_blank");
@@ -244,7 +247,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ duration: 0.15 }}
-            className="relative w-full max-w-xl rounded-2xl border-2 border-foreground bg-surface text-foreground shadow-[8px_8px_0px_#080808] overflow-hidden font-sans"
+            className="relative w-full max-w-xl rounded-none border-2 border-foreground bg-surface text-foreground shadow-[8px_8px_0px_#222222] overflow-hidden font-sans"
           >
             {/* Search input */}
             <div className="flex items-center gap-3 px-5 border-b border-foreground/20 bg-background">
@@ -285,7 +288,7 @@ export function CommandPalette() {
                           onClick={cmd.action}
                           onMouseEnter={() => setSelectedIndex(globalIdx)}
                           className={cn(
-                            "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-left transition-all",
+                            "flex items-center gap-3 w-full px-3.5 py-2.5 rounded-none text-left transition-all",
                             isSelected
                               ? "bg-foreground text-background font-bold"
                               : "text-foreground hover:bg-black/5 dark:hover:bg-white/5"

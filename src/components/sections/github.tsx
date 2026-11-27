@@ -6,13 +6,9 @@ import {
   Github,
   Star,
   GitFork,
-  ExternalLink,
+  ArrowUpRight,
   RotateCw,
-  BookOpen,
-  Users,
-  Code2,
 } from "lucide-react";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
 
 interface GitHubRepo {
@@ -35,16 +31,6 @@ interface GitHubProfile {
   following: number;
   bio: string | null;
 }
-
-const langColors: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Java: "#b07219",
-  C: "#555555",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-};
 
 export function GitHubSection() {
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
@@ -83,150 +69,119 @@ export function GitHubSection() {
   };
 
   return (
-    <section id="github" className="section-padding py-20 md:py-28 border-b border-foreground/20">
-      <div className="container-wide max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionHeading
-          number="06"
-          title="OPEN SOURCE ACTIVITY"
-          description="Public repositories, source code commits, and verified engineering on GitHub."
-        />
-
-        {/* Profile Card Banner */}
-        <div className="editorial-card rounded-2xl p-6 sm:p-8 mb-10 shadow-[4px_4px_0px_#080808]">
-          <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 text-center md:text-left">
-            <div className="flex flex-col sm:flex-row items-center gap-5">
-              {/* Profile Avatar */}
-              <div className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-foreground bg-background flex-shrink-0 shadow-sm">
-                {profile?.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={profile.avatar_url}
-                    alt={profile.login}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-foreground text-background">
-                    <Github className="w-8 h-8" />
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <div className="flex items-center justify-center sm:justify-start gap-3 mb-1.5 flex-wrap">
-                  <h3 className="font-heading font-black text-2xl sm:text-3xl text-foreground">
-                    {profile?.login || "rudrapahune-dev"}
-                  </h3>
-                  <span className="editorial-tag text-xs font-bold uppercase tracking-wider">
-                    Verified Engineer
-                  </span>
-                </div>
-                <p className="text-sm sm:text-base text-muted font-sans mb-3.5 max-w-md">
-                  {profile?.bio || "Backend Developer & AI Engineering Student building distributed architectures."}
-                </p>
-
-                <div className="flex items-center justify-center sm:justify-start gap-4 text-xs sm:text-sm font-mono text-muted">
-                  <span className="flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-foreground" />
-                    <strong className="text-foreground">{profile?.public_repos ?? "—"}</strong> Repositories
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-foreground" />
-                    <strong className="text-foreground">{profile?.followers ?? "—"}</strong> Followers
-                  </span>
-                </div>
-              </div>
+    <section id="github" className="px-5 sm:px-8 lg:px-12 py-16 md:py-20 border-b border-foreground/15 bg-surface/40">
+      <div className="max-w-7xl mx-auto">
+        {/* Compact Header Strip */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-foreground/15">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-2">
+              Open Source Index / Live GitHub Feed
+            </span>
+            <div className="flex items-center gap-3 flex-wrap">
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl tracking-tight text-foreground">
+                @{profile?.login || "rudrapahune-dev"}
+              </h3>
+              {profile && (
+                <span className="font-mono text-xs text-muted">
+                  ({profile.public_repos} Public Repos • {profile.followers} Followers)
+                </span>
+              )}
             </div>
+          </div>
 
-            {/* Profile CTA buttons */}
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleRefresh}
-                disabled={isRefreshing}
-                className="p-3 rounded-full border border-foreground/30 bg-surface hover:bg-foreground hover:text-background text-foreground transition-all min-h-[44px] min-w-[44px] flex items-center justify-center shadow-xs"
-                title="Refresh GitHub Data"
-                aria-label="Refresh GitHub Data"
-              >
-                <RotateCw className={`w-4 h-4 ${isRefreshing ? "animate-spin" : ""}`} />
-              </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-foreground/20 bg-surface text-foreground hover:border-foreground transition-colors font-mono text-[11px] uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              aria-label="Refresh GitHub data"
+            >
+              <RotateCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+              <span>Sync</span>
+            </button>
 
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-btn-primary inline-flex items-center gap-2 px-6 py-3 min-h-[44px]"
-              >
-                <Github className="w-4 h-4" />
-                <span>Follow on GitHub</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            <a
+              href={profile?.html_url || siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background border border-foreground hover:bg-transparent hover:text-foreground transition-colors font-mono text-[11px] uppercase tracking-wider"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>Profile</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        {/* Repository Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {loading
-            ? Array.from({ length: 3 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="editorial-card p-6 rounded-2xl space-y-4 animate-pulse border border-foreground/20"
-                >
-                  <div className="h-4 w-32 bg-foreground/15 rounded" />
-                  <div className="h-12 w-full bg-foreground/10 rounded" />
-                  <div className="h-3 w-24 bg-foreground/15 rounded" />
-                </div>
-              ))
-            : repos.map((repo) => (
-                <motion.a
-                  key={repo.id}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -4 }}
-                  className="editorial-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group shadow-sm hover:border-cobalt hover:shadow-[4px_4px_0px_var(--cobalt)] transition-all duration-300"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex items-center gap-2">
-                        <Code2 className="w-4 h-4 text-foreground group-hover:text-cobalt transition-colors flex-shrink-0" />
-                        <h4 className="font-heading font-extrabold text-base sm:text-lg text-foreground group-hover:text-cobalt transition-colors">
-                          {repo.name}
-                        </h4>
-                      </div>
-                      <ExternalLink className="w-4 h-4 text-muted group-hover:text-cobalt transition-colors flex-shrink-0" />
-                    </div>
-
-                    <p className="text-[14px] sm:text-[15px] text-muted leading-relaxed font-sans line-clamp-3 mb-5">
-                      {repo.description || "Public repository and code exploration by Rudra Pahune."}
+        {/* Repository Index Table */}
+        {loading ? (
+          <div className="divide-y divide-foreground/10">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="py-5 flex items-center justify-between animate-pulse">
+                <div className="h-4 w-48 bg-foreground/10" />
+                <div className="h-3 w-24 bg-foreground/10 hidden sm:block" />
+              </div>
+            ))}
+          </div>
+        ) : repos.length > 0 ? (
+          <div className="divide-y divide-foreground/15">
+            {repos.map((repo, idx) => (
+              <motion.a
+                key={repo.id}
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -8 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="group py-5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface px-3 -mx-3 transition-colors"
+              >
+                <div className="flex items-baseline gap-4 min-w-0">
+                  <span className="font-mono text-[11px] text-muted w-6 shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="font-heading font-semibold text-base sm:text-lg text-foreground group-hover:translate-x-1 transition-transform inline-flex items-center gap-2">
+                      <span>{repo.name}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-muted opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </h4>
+                    <p className="text-xs sm:text-sm text-muted truncate max-w-2xl mt-0.5">
+                      {repo.description || "Repository source code and engineering documentation."}
                     </p>
                   </div>
+                </div>
 
-                  <div className="pt-3 border-t border-foreground/10 flex items-center justify-between text-xs sm:text-[13px] font-mono text-muted">
-                    {repo.language && (
-                      <span className="flex items-center gap-1.5">
-                        <span
-                          className="w-2.5 h-2.5 rounded-full"
-                          style={{ backgroundColor: langColors[repo.language] || "#080808" }}
-                        />
-                        <span className="text-foreground font-medium">{repo.language}</span>
-                      </span>
-                    )}
-
-                    <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 text-foreground" />
-                        <span>{repo.stargazers_count}</span>
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <GitFork className="w-3.5 h-3.5 text-foreground" />
-                        <span>{repo.forks_count}</span>
-                      </span>
-                    </div>
-                  </div>
-                </motion.a>
-              ))}
-        </div>
+                <div className="flex items-center gap-5 pl-10 md:pl-0 font-mono text-[11px] text-muted shrink-0">
+                  <span className="uppercase tracking-wider text-foreground/80">
+                    {repo.language || "Code"}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="w-3 h-3" />
+                    {repo.stargazers_count}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <GitFork className="w-3 h-3" />
+                    {repo.forks_count}
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        ) : (
+          <div className="py-10 text-center font-mono text-xs text-muted">
+            Unable to load repositories right now. Visit{" "}
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-foreground"
+            >
+              github.com/rudrapahune-dev
+            </a>
+            .
+          </div>
+        )}
       </div>
     </section>
   );

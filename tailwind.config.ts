@@ -11,6 +11,9 @@ module.exports = {
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
+        primary: '#222222',
+        secondary: '#7B7B7B',
+        tertiary: '#F8F8F8',
         accent: {
           DEFAULT: 'var(--accent)',
           secondary: 'var(--accent-secondary)',
@@ -21,69 +24,35 @@ module.exports = {
         },
         border: 'var(--border)',
         muted: 'var(--muted)',
-        cobalt: {
-          DEFAULT: 'var(--cobalt)',
-          glow: 'var(--cobalt-glow)',
-          muted: 'var(--cobalt-muted)',
-        },
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         heading: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       animation: {
-        'marquee': 'marquee 32s linear infinite',
-        'fade-in': 'fadeIn 0.6s ease-out forwards',
-        'slide-up': 'slideUp 0.6s ease-out forwards',
-        'slide-down': 'slideDown 0.3s ease-out forwards',
-        'scale-in': 'scaleIn 0.3s ease-out forwards',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s ease-in-out infinite',
-        'gradient': 'gradient 8s ease infinite',
-        'spin-slow': 'spin 8s linear infinite',
+        'clip-reveal': 'clipReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'blur-sharp': 'blurSharp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'line-draw': 'lineDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
       },
       keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
+        clipReveal: {
+          '0%': { clipPath: 'inset(0 0 100% 0)', opacity: '0', transform: 'translateY(16px)' },
+          '100%': { clipPath: 'inset(0 0 0% 0)', opacity: '1', transform: 'translateY(0)' },
         },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+        blurSharp: {
+          '0%': { filter: 'blur(8px)', opacity: '0', transform: 'scale(0.98)' },
+          '100%': { filter: 'blur(0px)', opacity: '1', transform: 'scale(1)' },
         },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+        lineDraw: {
+          '0%': { transform: 'scaleX(0)' },
+          '100%': { transform: 'scaleX(1)' },
         },
-        slideDown: {
-          '0%': { opacity: '0', transform: 'translateY(-10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+        pulseSubtle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.35' },
         },
-        scaleIn: {
-          '0%': { opacity: '0', transform: 'scale(0.95)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        },
-        glow: {
-          '0%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.1)' },
-          '100%': { boxShadow: '0 0 40px rgba(0, 212, 255, 0.2)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        gradient: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-      },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'grid-pattern': 'linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px)',
-      },
-      backgroundSize: {
-        'grid': '60px 60px',
       },
     },
   },

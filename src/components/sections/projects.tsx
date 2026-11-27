@@ -1,262 +1,308 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
-  ExternalLink,
   Github,
-  Sparkles,
-  Layers,
-  Code2,
-  Terminal,
-  CheckCircle,
   ArrowUpRight,
-  Server,
+  Layers,
+  Terminal,
   Database,
-  Cpu,
+  Check,
 } from "lucide-react";
 import { projects, type Project } from "@/config/portfolio";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectModal } from "@/components/features/project-modal";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+
+type PreviewView = "visual" | "room" | "architecture";
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeView, setActiveView] = useState<PreviewView>("visual");
   const featured = projects.find((p) => p.featured) || projects[0];
 
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), { stiffness: 160, damping: 24 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-4, 4]), { stiffness: 160, damping: 24 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!stageRef.current) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <section id="projects" className="section-padding relative border-t border-foreground/20">
+    <section id="projects" className="section-padding relative border-b border-foreground/15">
       <div className="container-wide">
         <SectionHeading
-          label="04 / Selected Work"
-          title="Featured Projects"
-          description="Engineered software products, AI pipelines, and distributed backend blueprints."
+          number="01"
+          label="Selected Work"
+          title="Featured Engineering"
+          description="Production-grade architecture, full-stack AI pipelines, and interactive technical systems."
         />
 
-        {/* FLAGSHIP HERO SHOWCASE: INTERVIA (Inspired by reference large work showcase) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
-          className="editorial-card rounded-3xl p-6 sm:p-10 lg:p-12 mb-12 bg-surface border border-foreground shadow-[4px_4px_0px_#080808]"
-        >
-          {/* Top Tag & Metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-foreground/15 font-mono text-xs">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-foreground text-background font-bold uppercase tracking-wider text-[11px]">
-                Flagship Project
-              </span>
-              <span className="text-muted font-bold">2026 • Full-Stack AI</span>
-            </div>
+        {/* Editorial Case Study Showcase: INTERVIA */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Column (7 cols): Interactive Visual Stage */}
+          <div className="lg:col-span-7 perspective-stage space-y-4">
+            <motion.div
+              ref={stageRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}
+              whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+              className="relative bg-surface border border-foreground/20 overflow-hidden"
+            >
+              {/* Top Interactive View Switcher Bar */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-foreground/15 bg-background/60 font-mono text-[11px]">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => setActiveView("visual")}
+                    className={cn(
+                      "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
+                      activeView === "visual"
+                        ? "bg-foreground text-background font-medium"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    01 / Visual
+                  </button>
+                  <button
+                    onClick={() => setActiveView("room")}
+                    className={cn(
+                      "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
+                      activeView === "room"
+                        ? "bg-foreground text-background font-medium"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    02 / Simulation Room
+                  </button>
+                  <button
+                    onClick={() => setActiveView("architecture")}
+                    className={cn(
+                      "px-2.5 py-1 transition-colors cursor-pointer uppercase tracking-wider",
+                      activeView === "architecture"
+                        ? "bg-foreground text-background font-medium"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    03 / Stack Flow
+                  </button>
+                </div>
 
-            <div className="flex items-center gap-2 text-foreground font-semibold">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span>In Active Development</span>
-            </div>
+                <span className="hidden sm:inline text-muted uppercase tracking-[0.15em]">
+                  {featured.status}
+                </span>
+              </div>
+
+              {/* Stage Viewport */}
+              <div className="relative aspect-[16/10] bg-surface-secondary overflow-hidden">
+                {activeView === "visual" && (
+                  <div className="relative w-full h-full group">
+                    <img
+                      src="/images/project-monochrome.jpg"
+                      alt="Intervia architectural geometric visualization"
+                      className="w-full h-full object-cover grayscale contrast-105 transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#222222]/85 via-[#222222]/20 to-transparent" />
+                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                      <div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 block mb-1">
+                          Flagship System
+                        </span>
+                        <p className="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+                          Intervia — AI Technical Interview Engine
+                        </p>
+                      </div>
+                      <span className="font-mono text-[11px] uppercase tracking-widest border border-white/40 px-2.5 py-1 hidden sm:inline-block">
+                        2026
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {activeView === "room" && (
+                  <div className="w-full h-full p-5 sm:p-7 bg-[#222222] text-[#F8F8F8] font-mono text-xs flex flex-col justify-between">
+                    <div className="flex items-center justify-between pb-3 border-b border-white/15">
+                      <span className="text-white/70 uppercase tracking-widest text-[10px]">
+                        intervia.session // round-01
+                      </span>
+                      <span className="px-2 py-0.5 border border-white/25 text-[10px] uppercase">
+                        OTP Verified
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto py-3">
+                      <div className="border border-white/15 p-3.5 bg-white/[0.03] space-y-2">
+                        <span className="text-[10px] text-white/55 uppercase tracking-wider flex items-center gap-1.5">
+                          <Terminal className="w-3 h-3" />
+                          Code Workspace
+                        </span>
+                        <pre className="text-[11px] text-white/90 leading-relaxed overflow-x-auto">
+{`function solve(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const diff = target - nums[i];
+    if (seen.has(diff)) return [seen.get(diff), i];
+    seen.set(nums[i], i);
+  }
+}`}
+                        </pre>
+                      </div>
+                      <div className="border border-white/15 p-3.5 bg-white/[0.03] flex flex-col justify-between space-y-2">
+                        <span className="text-[10px] text-white/55 uppercase tracking-wider">
+                          AI Interviewer Prompt
+                        </span>
+                        <p className="text-[11px] text-white/85 leading-relaxed font-sans">
+                          &ldquo;Good O(n) hash map approach. How would you adapt memory allocation if the input array were streamed over a distributed socket?&rdquo;
+                        </p>
+                        <div className="text-[10px] text-white/50 pt-2 border-t border-white/10 flex justify-between">
+                          <span>Latency: 184ms</span>
+                          <span>Voice Mode: In Progress</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-[10px] text-white/50 flex items-center justify-between pt-2 border-t border-white/10">
+                      <span>PostgreSQL + Prisma Persisted</span>
+                      <span>Adaptive Difficulty Loop</span>
+                    </div>
+                  </div>
+                )}
+
+                {activeView === "architecture" && (
+                  <div className="w-full h-full p-6 sm:p-8 bg-surface text-foreground flex flex-col justify-between">
+                    <div className="flex items-center justify-between border-b border-foreground/15 pb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                      <span>System Architecture Blueprint</span>
+                      <span>REST + ACID Persistence</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-4">
+                      <div className="p-4 border border-foreground/20 bg-background space-y-1.5">
+                        <span className="font-mono text-[10px] text-muted uppercase">01 / Client</span>
+                        <p className="font-heading font-bold text-sm">React + Framer Motion</p>
+                        <p className="text-xs text-muted">Interactive coding room &amp; real-time state.</p>
+                      </div>
+                      <div className="p-4 border border-foreground bg-foreground text-background space-y-1.5">
+                        <span className="font-mono text-[10px] opacity-70 uppercase">02 / API Core</span>
+                        <p className="font-heading font-bold text-sm">Node.js + Express</p>
+                        <p className="text-xs opacity-80">6-digit OTP auth, session guards &amp; AI eval.</p>
+                      </div>
+                      <div className="p-4 border border-foreground/20 bg-background space-y-1.5">
+                        <span className="font-mono text-[10px] text-muted uppercase flex items-center gap-1">
+                          <Database className="w-3 h-3" /> 03 / Data
+                        </span>
+                        <p className="font-heading font-bold text-sm">PostgreSQL + Prisma</p>
+                        <p className="text-xs text-muted">Supabase relational schema &amp; logs.</p>
+                      </div>
+                    </div>
+
+                    <div className="font-mono text-[11px] text-muted border-t border-foreground/15 pt-3 flex items-center justify-between">
+                      <span>End-to-End Type Safety</span>
+                      <span>Modular REST Controllers</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.div>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 pt-8 items-center">
-            {/* Left Column: Title, Narrative, Tech (6 cols) */}
-            <div className="lg:col-span-6 space-y-6">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-cobalt font-bold block mb-2">
-                  {featured.category}
-                </span>
-                <h3 className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-foreground tracking-tight">
-                  {featured.title}
-                </h3>
+          {/* Right Column (5 cols): Editorial Case Study Details */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div>
+              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-2">
+                <span>Case Study 01</span>
+                <span>/</span>
+                <span>{featured.category}</span>
               </div>
+              <h3 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-foreground">
+                {featured.title}
+              </h3>
+            </div>
 
-              <p className="text-base sm:text-lg text-foreground/90 font-sans leading-relaxed">
-                {featured.description}
-              </p>
+            <p className="font-sans text-[15px] sm:text-base text-foreground/85 leading-[1.68]">
+              {featured.longDescription || featured.description}
+            </p>
 
-              {/* Architectural Feature Bullets */}
-              <div className="space-y-2.5 pt-2 font-mono text-xs sm:text-[13px] text-muted">
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-foreground flex-shrink-0" />
-                  <span>Real-time AI question generation & dynamic feedback loop</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-foreground flex-shrink-0" />
-                  <span>Interactive in-browser code sandbox with syntax evaluation</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-foreground flex-shrink-0" />
-                  <span>Secure user authentication with 6-digit OTP email verification</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-foreground flex-shrink-0" />
-                  <span>Prisma ORM schema with Supabase-hosted PostgreSQL</span>
-                </div>
-              </div>
+            {/* Core Capabilities */}
+            <div className="border-t border-foreground/15 pt-5 space-y-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted block">
+                Core Capabilities
+              </span>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+                {featured.features.slice(0, 5).map((feat, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-foreground/85">
+                    <Check className="w-3.5 h-3.5 text-foreground shrink-0 mt-1" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              {/* Tech Stack Pills */}
-              <div className="flex flex-wrap gap-2 pt-2">
+            {/* Tech Stack Index */}
+            <div className="border-t border-foreground/15 pt-5 space-y-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted block">
+                Technology Stack
+              </span>
+              <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 {featured.tech.map((t) => (
                   <span
                     key={t}
-                    className="px-3 py-1 rounded-full border border-foreground/30 bg-background font-mono text-xs font-bold text-foreground"
+                    className="px-2.5 py-1 border border-foreground/20 bg-surface text-foreground"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-3">
-                <a
-                  href={featured.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-btn-primary cursor-pointer shadow-xs"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub Repository</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-
-                <button
-                  onClick={() => setSelectedProject(featured)}
-                  className="editorial-btn-secondary cursor-pointer"
-                >
-                  <span>Architecture Details</span>
-                </button>
-              </div>
             </div>
 
-            {/* Right Column: Code Editor & Simulation Preview Mockup (6 cols) */}
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-foreground bg-background p-4 sm:p-5 font-mono text-xs shadow-[3px_3px_0px_#080808] overflow-hidden">
-                {/* Mockup Window Bar */}
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-foreground/20 text-muted">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                  </div>
-                  <span className="text-[11px] font-bold text-foreground">intervia-session.ts</span>
-                  <span className="text-[10px] uppercase font-bold text-foreground bg-black/10 px-1.5 py-0.5 rounded">Live</span>
-                </div>
+            {/* Action Triggers */}
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => setSelectedProject(featured)}
+                className="arch-btn-primary cursor-pointer"
+              >
+                <Layers className="w-4 h-4" />
+                <span>Inspect Case Study</span>
+              </button>
 
-                {/* Simulated Code Lines */}
-                <div className="space-y-1.5 text-[11px] sm:text-xs leading-relaxed overflow-x-auto text-foreground">
-                  <p><span className="text-purple-600 font-bold dark:text-purple-400">async function</span> <span className="font-bold">evaluateInterviewResponse</span>(input: <span className="text-blue-600 dark:text-blue-400">CodeSubmission</span>) &#123;</p>
-                  <p className="pl-4 text-muted">// 1. Validate code execution environment</p>
-                  <p className="pl-4"><span className="text-purple-600 font-bold dark:text-purple-400">const</span> sandbox = <span className="text-purple-600 font-bold dark:text-purple-400">await</span> initIsolatedRuntime(&#123; timeoutMs: 4000 &#125;);</p>
-                  <p className="pl-4"><span className="text-purple-600 font-bold dark:text-purple-400">const</span> testResults = <span className="text-purple-600 font-bold dark:text-purple-400">await</span> sandbox.execute(input.code);</p>
-                  <p className="pl-4 text-muted">// 2. Multi-tier AI assessment stream</p>
-                  <p className="pl-4"><span className="text-purple-600 font-bold dark:text-purple-400">const</span> feedback = <span className="text-purple-600 font-bold dark:text-purple-400">await</span> aiEngine.synthesizeFeedback(&#123;</p>
-                  <p className="pl-8">complexity: testResults.timeComplexity,</p>
-                  <p className="pl-8">correctness: testResults.passedCount / testResults.total,</p>
-                  <p className="pl-4">&#125;);</p>
-                  <p className="pl-4"><span className="text-purple-600 font-bold dark:text-purple-400">return</span> &#123; status: <span className="text-green-600 dark:text-green-400 font-bold">&quot;VERIFIED&quot;</span>, score: feedback.score &#125;;</p>
-                  <p>&#125;</p>
-                </div>
-
-                {/* Real-time stats bar */}
-                <div className="mt-4 pt-3 border-t border-foreground/20 flex items-center justify-between text-[11px] text-muted">
-                  <span className="flex items-center gap-1.5 font-bold text-foreground">
-                    <span className="w-2 h-2 rounded-full bg-green-500 animate-ping" />
-                    <span>Memory: 42MB</span>
-                  </span>
-                  <span>Latency: 18ms</span>
-                  <span>Runtime: Node 20 LTS</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* SECONDARY ARCHITECTURES & SYSTEMS GRID (2-column layout matching reference) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {/* Card 1: Multi-Agent Coordination Engine */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4 }}
-            className="editorial-card rounded-2xl p-6 sm:p-8 bg-surface border border-foreground/30 hover:border-cobalt hover:shadow-[4px_4px_0px_var(--cobalt)] transition-all duration-200 flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-foreground/15 font-mono text-xs">
-                <span className="text-cobalt font-bold uppercase">System Architecture</span>
-                <span className="font-bold text-foreground">Autonomous AI</span>
-              </div>
-
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="p-2 rounded-lg bg-foreground text-background group-hover:bg-cobalt group-hover:text-white transition-colors">
-                  <Cpu className="w-4 h-4" />
-                </div>
-                <h4 className="font-heading font-black text-2xl text-foreground group-hover:text-cobalt transition-colors">
-                  Multi-Agent Coordination Engine
-                </h4>
-              </div>
-
-              <p className="text-sm sm:text-base font-sans text-muted leading-relaxed mb-6">
-                Investigating autonomous multi-step execution loops where specialized LLM agents communicate via shared boards, decompose complex goals into verifiable sub-steps, and execute tool protocols.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-foreground/15 flex items-center justify-between">
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">Autonomous Loops</span>
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">Tool Calling</span>
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">TypeScript</span>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-foreground group-hover:text-cobalt group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-            </div>
-          </motion.div>
-
-          {/* Card 2: High-Throughput Event Broker */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="editorial-card rounded-2xl p-6 sm:p-8 bg-surface border border-foreground/30 hover:border-cobalt hover:shadow-[4px_4px_0px_var(--cobalt)] transition-all duration-200 flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-foreground/15 font-mono text-xs">
-                <span className="text-cobalt font-bold uppercase">Backend Blueprint</span>
-                <span className="font-bold text-foreground">Distributed Messaging</span>
-              </div>
-
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="p-2 rounded-lg bg-foreground text-background group-hover:bg-cobalt group-hover:text-white transition-colors">
-                  <Server className="w-4 h-4" />
-                </div>
-                <h4 className="font-heading font-black text-2xl text-foreground group-hover:text-cobalt transition-colors">
-                  High-Throughput Event Broker
-                </h4>
-              </div>
-
-              <p className="text-sm sm:text-base font-sans text-muted leading-relaxed mb-6">
-                A distributed backend messaging design focusing on idempotent event ingestion, resilient dead-letter queues, strict transaction isolation, and predictable sub-50ms global latencies.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-foreground/15 flex items-center justify-between">
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">Node.js</span>
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">PostgreSQL</span>
-                <span className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-foreground font-semibold">Idempotency</span>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-foreground group-hover:text-cobalt group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+              <a
+                href={featured.github || siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="arch-btn-secondary"
+              >
+                <Github className="w-4 h-4" />
+                <span>Source Code</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </motion.div>
         </div>
-
-        {/* Modal for detail exploration */}
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            isOpen={!!selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
       </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }

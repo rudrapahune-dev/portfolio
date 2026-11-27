@@ -8,7 +8,7 @@ export function BackToTop() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 400);
+    const onScroll = () => setShow(window.scrollY > 450);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -17,12 +17,14 @@ export function BackToTop() {
     <AnimatePresence>
       {show && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 12 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-36 z-[75] p-3 rounded-full bg-surface border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-all shadow-[3px_3px_0px_#080808]"
+          className="fixed bottom-6 right-20 sm:right-24 z-[75] w-11 h-11 flex items-center justify-center bg-surface border border-foreground/25 text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-colors duration-200"
           aria-label="Back to top"
+          title="Back to top"
         >
           <ArrowUp className="w-4 h-4" />
         </motion.button>

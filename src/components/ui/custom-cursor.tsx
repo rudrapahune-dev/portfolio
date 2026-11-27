@@ -11,16 +11,16 @@ export function CustomCursor() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 28, stiffness: 240 };
+  const springConfig = { damping: 30, stiffness: 280 };
   const ringX = useSpring(cursorX, springConfig);
   const ringY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine)");
-    setIsFinePointer(mq.matches);
-
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (prefersReduced.matches || !mq.matches) return;
+
+    setIsFinePointer(true);
 
     const move = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -31,21 +31,22 @@ export function CustomCursor() {
     const leave = () => setIsVisible(false);
 
     const checkPointer = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
       const interactive = target.closest(
         "a, button, [role='button'], input, textarea, select, [data-cursor='pointer']"
       );
       setIsPointer(!!interactive);
     };
 
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", checkPointer);
-    window.addEventListener("mouseleave", leave);
+    window.addEventListener("mousemove", move, { passive: true });
+    window.addEventListener("mouseover", checkPointer, { passive: true });
+    document.addEventListener("mouseleave", leave);
 
     return () => {
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", checkPointer);
-      window.removeEventListener("mouseleave", leave);
+      document.removeEventListener("mouseleave", leave);
     };
   }, [cursorX, cursorY]);
 
@@ -53,9 +54,8 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Precision center dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 rounded-full pointer-events-none z-[9999] bg-foreground"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[9999] bg-foreground"
         style={{
           x: cursorX,
           y: cursorY,
@@ -64,22 +64,20 @@ export function CustomCursor() {
           opacity: isVisible ? 1 : 0,
         }}
       />
-      {/* Subtle outer halo */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-foreground/30"
+        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-foreground/40"
         style={{
           x: ringX,
           y: ringY,
           translateX: "-50%",
           translateY: "-50%",
-          opacity: isVisible ? 1 : 0,
+          opacity: isVisible ? (isPointer ? 0.9 : 0.45) : 0,
         }}
         animate={{
-          width: isPointer ? 40 : 26,
-          height: isPointer ? 40 : 26,
-          borderColor: isPointer ? "rgba(8, 8, 8, 0.7)" : "rgba(8, 8, 8, 0.25)",
+          width: isPointer ? 36 : 22,
+          height: isPointer ? 36 : 22,
         }}
-        transition={{ type: "spring", stiffness: 350, damping: 25 }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       />
     </>
   );

@@ -1,24 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowDown,
-  Mail,
-  Github,
-  Linkedin,
-  FileText,
-  MapPin,
-  Terminal,
-  ArrowUpRight,
-} from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight, FileText, Terminal } from "lucide-react";
 import { personalInfo } from "@/config/portfolio";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [canTilt, setCanTilt] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 160, damping: 24 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), springConfig);
 
   useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setCanTilt(mq.matches && !reduced.matches);
+
     const roleTimer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % personalInfo.roles.length);
     }, 3200);
@@ -26,199 +30,247 @@ export function Hero() {
     return () => clearInterval(roleTimer);
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canTilt || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const nameWords = ["RUDRA", "PAHUNE"];
-
   return (
     <section
       id="home"
-      className="relative pt-32 pb-14 md:pt-40 md:pb-20 overflow-hidden"
+      className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-14 md:pt-36 md:pb-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
-        {/* Top Status & Context Bar with Electric Cobalt pulse */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
+        {/* Top Metadata Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-6 md:pb-8 font-mono text-xs sm:text-[13px] text-foreground/80 border-b border-foreground/15"
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-foreground/15 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
         >
-          <div className="inline-flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cobalt" />
-            </span>
-            <span className="font-bold uppercase tracking-wider text-foreground">
-              {siteConfig.status.message}
-            </span>
+          <div className="flex items-center gap-2.5">
+            <span className="w-1.5 h-1.5 bg-foreground animate-pulse-subtle" />
+            <span className="text-foreground font-medium">{siteConfig.status.message}</span>
           </div>
-
-          <div className="inline-flex items-center gap-1.5 text-muted">
-            <MapPin className="w-3.5 h-3.5 text-cobalt" />
-            <span>Nagpur, India • B.Tech AI &amp; Data Science (YCCE)</span>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline">21.1458° N, 79.0882° E</span>
+            <span>Nagpur, IN — B.Tech AI &amp; DS</span>
           </div>
         </motion.div>
 
-        {/* DOMINANT OVERSIZED NAME WITH REFINED WORD-LEVEL REVEAL */}
-        <div className="pt-6 md:pt-8 pb-4 md:pb-6 select-none flex flex-wrap gap-x-5 sm:gap-x-8 overflow-hidden">
-          {nameWords.map((word, wIdx) => (
-            <div key={word} className="overflow-hidden">
-              <motion.span
-                initial={{ y: "115%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{
-                  duration: 0.85,
-                  delay: 0.12 + wIdx * 0.14,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="editorial-hero-title inline-block text-foreground tracking-[-0.04em] leading-[0.88] uppercase"
-              >
-                {word}
-              </motion.span>
+        {/* Asymmetric Split Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 md:pt-14 items-center">
+          {/* Left Column (7 cols): Kinetic Typography & Narrative */}
+          <div className="lg:col-span-7 space-y-8">
+            {/* Split-line Masked Title */}
+            <div className="select-none space-y-1">
+              <div className="overflow-hidden">
+                <motion.h1
+                  initial={{ clipPath: "inset(0 0 100% 0)", y: 28, opacity: 0 }}
+                  animate={{ clipPath: "inset(0 0 0% 0)", y: 0, opacity: 1 }}
+                  transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-heading font-bold text-[clamp(3.4rem,9vw,7.2rem)] leading-[0.88] tracking-[-0.045em] text-foreground uppercase"
+                >
+                  Rudra
+                </motion.h1>
+              </div>
+              <div className="overflow-hidden flex items-baseline gap-4 sm:gap-6">
+                <motion.span
+                  initial={{ clipPath: "inset(0 0 100% 0)", y: 28, opacity: 0 }}
+                  animate={{ clipPath: "inset(0 0 0% 0)", y: 0, opacity: 1 }}
+                  transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-heading font-light text-[clamp(3.4rem,9vw,7.2rem)] leading-[0.88] tracking-[-0.04em] text-muted uppercase block"
+                >
+                  Pahune
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, scaleX: 0 }}
+                  animate={{ opacity: 1, scaleX: 1 }}
+                  transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="hidden sm:block h-px flex-1 bg-foreground/25 origin-left self-center"
+                />
+              </div>
             </div>
-          ))}
-        </div>
 
-        {/* Crisp Thin Black Divider Line that scales in */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full h-[1px] bg-foreground/25 origin-left my-4 md:my-6"
-        />
-
-        {/* Asymmetric Editorial Sub-Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pt-2 items-start">
-          {/* Left Column: Roles, CTAs & Social Profiles (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-7 space-y-6"
-          >
-            {/* Dynamic Role Line with Cobalt Highlight */}
-            <div className="flex flex-wrap items-center gap-2 text-lg sm:text-xl md:text-2xl font-heading font-extrabold text-foreground">
-              <span className="text-muted font-normal">Specializing in</span>
-              <div className="relative inline-block h-8 overflow-hidden min-w-[260px] sm:min-w-[310px]">
+            {/* Dynamic Role Readout */}
+            <motion.div
+              initial={{ opacity: 0, filter: "blur(6px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-2.5 font-mono text-xs sm:text-sm uppercase tracking-[0.12em]"
+            >
+              <span className="text-muted">Focus /</span>
+              <div className="relative inline-block h-6 overflow-hidden min-w-[230px]">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={roleIndex}
-                    initial={{ y: 22, opacity: 0 }}
+                    initial={{ y: 18, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -22, opacity: 0 }}
+                    exit={{ y: -18, opacity: 0 }}
                     transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 top-0 text-foreground font-black underline decoration-cobalt decoration-2 underline-offset-4"
+                    className="absolute left-0 top-0 text-foreground font-semibold"
                   >
                     {personalInfo.roles[roleIndex]}
                   </motion.span>
                 </AnimatePresence>
               </div>
-            </div>
+            </motion.div>
 
-            {/* CTAs with refined hover and Cobalt accents */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {/* Primary Pill Button */}
+            {/* Bio Narrative */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              className="font-sans text-base sm:text-lg text-foreground/85 max-w-xl leading-[1.65]"
+            >
+              {personalInfo.shortBio} Designing resilient backend architectures, investigating autonomous AI agents, and building full-stack systems from first principles.
+            </motion.p>
+
+            {/* Primary & Secondary Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
               <button
                 onClick={() => scrollTo("projects")}
-                className="editorial-btn-primary cursor-pointer shadow-xs hover:border-cobalt hover:shadow-[3px_3px_0px_var(--cobalt)] transition-all"
+                className="arch-btn-primary cursor-pointer"
               >
-                <span>Explore Work</span>
+                <span>Explore Selected Work</span>
                 <ArrowDown className="w-4 h-4" />
               </button>
 
-              {/* Secondary Pill Button */}
               <button
                 onClick={() => scrollTo("contact")}
-                className="editorial-btn-secondary cursor-pointer hover:border-cobalt hover:text-cobalt transition-all"
+                className="arch-btn-secondary cursor-pointer"
               >
-                <Mail className="w-4 h-4" />
                 <span>Get in Touch</span>
+                <ArrowUpRight className="w-4 h-4" />
               </button>
 
-              {/* GitHub */}
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-border/40 hover:border-cobalt hover:text-cobalt text-foreground text-xs sm:text-sm font-semibold transition-all min-h-[44px]"
-                title="GitHub Profile"
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-                <ArrowUpRight className="w-3 h-3 text-muted" />
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-border/40 hover:border-cobalt hover:text-cobalt text-foreground text-xs sm:text-sm font-semibold transition-all min-h-[44px]"
-                title="LinkedIn Network"
-              >
-                <Linkedin className="w-4 h-4 text-[#0077B5]" />
-                <span>LinkedIn</span>
-                <ArrowUpRight className="w-3 h-3 text-muted" />
-              </a>
-
-              {/* Resume Button with disabled / Soon logic */}
               {siteConfig.resume.available ? (
                 <a
                   href={siteConfig.resume.url}
                   download
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-border/40 hover:border-cobalt text-foreground text-xs sm:text-sm font-semibold transition-all min-h-[44px]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-foreground hover:opacity-70 transition-opacity"
                 >
-                  <FileText className="w-4 h-4" />
+                  <FileText className="w-3.5 h-3.5" />
                   <span>Resume</span>
                 </a>
               ) : (
                 <span
                   title="Resume PDF will be made available upon update."
                   aria-disabled="true"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-border/30 text-muted/60 text-xs sm:text-sm font-semibold cursor-not-allowed select-none min-h-[44px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono uppercase tracking-[0.12em] text-muted/70 cursor-not-allowed select-none"
                 >
-                  <FileText className="w-4 h-4 opacity-50" />
-                  <span>Resume</span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/5 text-muted font-bold">
-                    Soon
-                  </span>
+                  <FileText className="w-3.5 h-3.5 opacity-60" />
+                  <span>Resume [Soon]</span>
                 </span>
               )}
-            </div>
-          </motion.div>
+            </motion.div>
 
-          {/* Right Column: Editorial Bio Paragraph */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 space-y-4 font-sans text-base sm:text-lg text-foreground/90 leading-relaxed"
-          >
-            <p className="font-medium text-foreground">
-              {personalInfo.shortBio}
-            </p>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Passionate about understanding what happens <em className="text-foreground not-italic font-semibold">under the hood</em>—architecting modular, resilient backend services, investigating autonomous AI agent workflows, and designing ACID-compliant databases with Node.js and PostgreSQL.
-            </p>
+            {/* Restrained Footer Hint */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.55 }}
+              className="pt-2 flex flex-wrap items-center gap-6 font-mono text-[11px] text-muted"
+            >
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline hover:text-foreground transition-colors inline-flex items-center gap-1"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline hover:text-foreground transition-colors inline-flex items-center gap-1"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
+              <span className="hidden sm:inline-flex items-center gap-1.5">
+                <Terminal className="w-3 h-3" />
+                <span>Press Ctrl+K for Command Shell</span>
+              </span>
+            </motion.div>
+          </div>
 
-            {/* Quick Command Palette Prompt */}
-            <div className="pt-2 flex items-center gap-2 font-mono text-xs text-muted">
-              <Terminal className="w-3.5 h-3.5 text-cobalt" />
-              <span>Press <kbd className="px-1.5 py-0.5 rounded bg-black/10 text-foreground font-bold border border-foreground/20">Ctrl + K</kbd> for Command Shell</span>
-            </div>
-          </motion.div>
+          {/* Right Column (5 cols): 3D Perspective Architectural Visual Frame */}
+          <div className="lg:col-span-5 perspective-stage">
+            <motion.div
+              ref={frameRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              initial={{ clipPath: "inset(100% 0 0 0)", opacity: 0 }}
+              animate={{ clipPath: "inset(0% 0 0 0)", opacity: 1 }}
+              transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              style={canTilt ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
+              className="relative bg-surface border border-foreground/20 p-2.5 sm:p-3 shadow-sm"
+            >
+              <div className="relative aspect-[4/4.4] sm:aspect-[4/4.2] overflow-hidden bg-surface-secondary">
+                <img
+                  src="/images/hero-monochrome.jpg"
+                  alt="Monochromatic brutalist concrete architectural geometry"
+                  className="w-full h-full object-cover grayscale contrast-110 transition-transform duration-700 hover:scale-[1.03]"
+                />
+                {/* Subtle gradient scrim at bottom for crisp legibility */}
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#222222]/85 via-[#222222]/35 to-transparent pointer-events-none" />
+
+                {/* Layered 3D Floating Caption */}
+                <div
+                  className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase"
+                  style={canTilt ? { transform: "translateZ(20px)" } : undefined}
+                >
+                  <div>
+                    <span className="block text-white/60 text-[9px]">Discipline</span>
+                    <span className="font-semibold">Systems &amp; Applied AI</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="block text-white/60 text-[9px]">Institution</span>
+                    <span className="font-semibold">YCCE / Class of 2029</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Architectural corner index markers */}
+              <div className="flex items-center justify-between pt-2.5 px-1 font-mono text-[10px] text-muted uppercase tracking-[0.15em]">
+                <span>Fig. 01 — Spatial Study</span>
+                <span>Mono / #222222</span>
+              </div>
+            </motion.div>
+          </div>
         </div>
-
-        {/* Bottom Horizontal Divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full h-[1px] bg-foreground/20 origin-left mt-10 md:mt-14"
-        />
       </div>
+
+      {/* Bottom Hairline Divider */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full mt-14 md:mt-20"
+      >
+        <div className="w-full h-px bg-foreground/15 origin-left" />
+      </motion.div>
     </section>
   );
 }

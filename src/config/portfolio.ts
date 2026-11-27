@@ -305,11 +305,9 @@ export const timeline = [
 
 export const navItems = [
   { label: "Home", href: "#home" },
+  { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Systems", href: "#architecture" },
   { label: "Skills", href: "#skills" },
-  { label: "Focus", href: "#now-building" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ] as const;
