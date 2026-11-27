@@ -65,13 +65,13 @@ export function CustomCursor() {
         }}
       />
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[#6D8196]"
+        className="fixed top-0 left-0 pointer-events-none z-[9998] rounded-full border border-[var(--accent-light)]"
         style={{
           x: ringX,
           y: ringY,
           translateX: "-50%",
           translateY: "-50%",
-          opacity: isVisible ? (isPointer ? 0.95 : 0.5) : 0,
+          opacity: isVisible ? (isPointer ? 0.95 : 0.45) : 0,
         }}
         animate={{
           width: isPointer ? 36 : 22,

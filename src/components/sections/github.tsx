@@ -2,14 +2,9 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import {
-  Github,
-  Star,
-  GitFork,
-  ArrowUpRight,
-  RotateCw,
-} from "lucide-react";
+import { Github, Star, GitFork, ArrowUpRight, RotateCw } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { editorialEase, viewportOnce } from "@/lib/motion";
 
 interface GitHubRepo {
   id: number;
@@ -69,16 +64,15 @@ export function GitHubSection() {
   };
 
   return (
-    <section id="github" className="px-5 sm:px-8 lg:px-12 py-16 md:py-20 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-[#CBCBCB]/20 dark:bg-[#4A4A4A]/35">
+    <section id="github" className="px-5 sm:px-8 lg:px-12 py-16 md:py-20 border-b border-[var(--border-subtle)] bg-surface/60">
       <div className="max-w-7xl mx-auto">
-        {/* Compact Header Strip */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[var(--border-subtle)]">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6D8196] font-semibold block mb-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent-light)] font-semibold block mb-2">
               Open Source Index / Live GitHub Feed
             </span>
             <div className="flex items-center gap-3 flex-wrap">
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl tracking-tight text-foreground">
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl tracking-tight text-foreground dark:text-white">
                 @{profile?.login || "rudrapahune-dev"}
               </h3>
               {profile && (
@@ -93,7 +87,7 @@ export function GitHubSection() {
             <button
               onClick={handleRefresh}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-foreground/20 bg-surface text-foreground hover:border-foreground transition-colors font-mono text-[11px] uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 border border-[var(--border-subtle)] bg-background text-foreground hover:border-[var(--accent-light)] transition-colors font-mono text-[11px] uppercase tracking-wider cursor-pointer disabled:opacity-50"
               aria-label="Refresh GitHub data"
             >
               <RotateCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
@@ -104,7 +98,7 @@ export function GitHubSection() {
               href={profile?.html_url || siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background border border-foreground hover:bg-transparent hover:text-foreground transition-colors font-mono text-[11px] uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background border border-foreground hover:bg-[#5F2E1B] hover:border-[#5F2E1B] hover:text-white transition-colors font-mono text-[11px] uppercase tracking-wider"
             >
               <Github className="w-3.5 h-3.5" />
               <span>Profile</span>
@@ -113,9 +107,8 @@ export function GitHubSection() {
           </div>
         </div>
 
-        {/* Repository Index Table */}
         {loading ? (
-          <div className="divide-y divide-foreground/10">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {[1, 2, 3, 4].map((i) => (
               <div key={i} className="py-5 flex items-center justify-between animate-pulse">
                 <div className="h-4 w-48 bg-foreground/10" />
@@ -124,7 +117,7 @@ export function GitHubSection() {
             ))}
           </div>
         ) : repos.length > 0 ? (
-          <div className="divide-y divide-foreground/15">
+          <div className="divide-y divide-[var(--border-subtle)]">
             {repos.map((repo, idx) => (
               <motion.a
                 key={repo.id}
@@ -133,18 +126,18 @@ export function GitHubSection() {
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -8 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="group py-5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface px-3 -mx-3 transition-colors"
+                viewport={viewportOnce}
+                transition={{ duration: 0.35, delay: idx * 0.04, ease: editorialEase }}
+                className="group py-5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-surface-secondary/70 px-3 -mx-3 transition-colors"
               >
                 <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="font-mono text-[11px] text-muted w-6 shrink-0">
+                  <span className="font-mono text-[11px] text-[var(--accent-light)] w-6 shrink-0">
                     0{idx + 1}
                   </span>
                   <div className="min-w-0">
                     <h4 className="font-heading font-semibold text-base sm:text-lg text-foreground group-hover:translate-x-1 transition-transform inline-flex items-center gap-2">
                       <span>{repo.name}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-muted opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-light)] opacity-0 group-hover:opacity-100 transition-opacity" />
                     </h4>
                     <p className="text-xs sm:text-sm text-muted truncate max-w-2xl mt-0.5">
                       {repo.description || "Repository source code and engineering documentation."}
@@ -157,7 +150,7 @@ export function GitHubSection() {
                     {repo.language || "Code"}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <Star className="w-3 h-3" />
+                    <Star className="w-3 h-3 text-[var(--accent-light)]" />
                     {repo.stargazers_count}
                   </span>
                   <span className="inline-flex items-center gap-1">

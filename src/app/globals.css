@@ -2,53 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========== Combination 8 — Ink Wash Colour System ========== */
-/* Ink: #4A4A4A | Stone: #CBCBCB | Ivory: #FFFFE3 | Slate Blue: #6D8196 */
+/* ========== Cinematic Dark Architectural Palette (V3) ========== */
+/* Primary: #020403 | Secondary Dark: #141413 | Warm Brown: #5F2E1B */
+/* Muted Teal: #1A2324 | Primary Text: #F4F2ED | Secondary Text: #A5A5A5 | White: #FFFFFF */
+
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --font-space-grotesk: 'Space Grotesk', system-ui, sans-serif;
   --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --ink: #4A4A4A;
-  --stone: #CBCBCB;
-  --ivory: #FFFFE3;
-  --slate-blue: #6D8196;
-
-  /* Light Mode (Default Ink Wash) */
-  --background: #FFFFE3;
-  --foreground: #4A4A4A;
-  --surface: #FFFFF2;
-  --surface-secondary: rgba(203, 203, 203, 0.28);
-  --border: #4A4A4A;
-  --border-subtle: #CBCBCB;
-  --border-focus: #6D8196;
-  --muted: #6A6A6A;
-  --muted-foreground: #6A6A6A;
-  --accent: #6D8196;
-  --accent-secondary: #4A4A4A;
-  --accent-muted: rgba(109, 129, 150, 0.1);
-  --input-bg: #FFFFF2;
-  --input-text: #4A4A4A;
-  --input-border: #CBCBCB;
+  /* Light Mode (Optional toggle — Warm Alabaster & Charcoal) */
+  --background: #F4F2ED;
+  --foreground: #141413;
+  --surface: #FFFFFF;
+  --surface-secondary: #E6E3DC;
+  --surface-teal: #E4E9E9;
+  --border: #141413;
+  --border-subtle: rgba(20, 20, 19, 0.14);
+  --border-warm: rgba(95, 46, 27, 0.45);
+  --muted: #5C5C59;
+  --accent: #5F2E1B;
+  --accent-light: #5F2E1B;
+  --accent-secondary: #1A2324;
+  --input-bg: #FFFFFF;
+  --input-text: #141413;
+  --input-border: rgba(20, 20, 19, 0.22);
 }
 
 .dark {
-  /* Dark Mode (Inverted Ink Wash) */
-  --background: #303030;
-  --foreground: #FFFFE3;
-  --surface: #4A4A4A;
-  --surface-secondary: #3D3D3D;
-  --border: #FFFFE3;
-  --border-subtle: rgba(203, 203, 203, 0.28);
-  --border-focus: #6D8196;
-  --muted: #CBCBCB;
-  --muted-foreground: #CBCBCB;
-  --accent: #6D8196;
-  --accent-secondary: #FFFFE3;
-  --accent-muted: rgba(109, 129, 150, 0.22);
-  --input-bg: #4A4A4A;
-  --input-text: #FFFFE3;
-  --input-border: rgba(203, 203, 203, 0.4);
+  /* Primary Cinematic Dark Identity */
+  --background: #020403;
+  --foreground: #F4F2ED;
+  --surface: #141413;
+  --surface-secondary: #1A2324;
+  --surface-teal: #1A2324;
+  --border: #F4F2ED;
+  --border-subtle: rgba(244, 242, 237, 0.12);
+  --border-warm: rgba(95, 46, 27, 0.75);
+  --muted: #A5A5A5;
+  --accent: #5F2E1B;
+  --accent-light: #B86B4B;
+  --accent-secondary: #1A2324;
+  --input-bg: #0A0C0B;
+  --input-text: #F4F2ED;
+  --input-border: rgba(244, 242, 237, 0.18);
 }
 
 /* ========== Base Reset & Smooth Scroll ========== */
@@ -73,21 +70,21 @@ body {
   transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtle Architectural Paper / Film Grain Overlay */
+/* Subtle Architectural Film Grain Overlay */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.025;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 /* ========== Selection & Scrollbar ========== */
 ::selection {
-  background-color: #6D8196;
-  color: #FFFFE3;
+  background-color: #5F2E1B;
+  color: #FFFFFF;
 }
 
 ::-webkit-scrollbar {
@@ -99,35 +96,35 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBCBCB;
+  background: var(--border-subtle);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6D8196;
+  background: #5F2E1B;
 }
 
 /* ========== Focus Styles ========== */
 :focus-visible {
-  outline: 1.5px solid #6D8196;
+  outline: 1.5px solid var(--accent-light);
   outline-offset: 3px;
 }
 
-/* ========== Architectural Surfaces ========== */
-.arch-surface {
-  background-color: var(--surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.arch-surface:hover {
-  border-color: #6D8196;
-}
-
+/* ========== Architectural & 3D Depth Utilities ========== */
 .perspective-stage {
   perspective: 1200px;
 }
 
-/* Tactile Ink Wash Buttons */
+.arch-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-panel:hover {
+  border-color: var(--border-warm);
+}
+
+/* Tactile Architectural Buttons */
 .arch-btn-primary {
   position: relative;
   display: inline-flex;
@@ -135,35 +132,22 @@ body::before {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1.75rem;
-  background-color: #4A4A4A;
-  color: #FFFFE3;
+  background-color: var(--foreground);
+  color: var(--background);
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: -0.01em;
-  border: 1px solid #4A4A4A;
+  border: 1px solid var(--foreground);
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 44px;
-  overflow: hidden;
 }
 
 .arch-btn-primary:hover {
-  background-color: #6D8196;
-  border-color: #6D8196;
-  color: #FFFFE3;
+  background-color: #5F2E1B;
+  border-color: #5F2E1B;
+  color: #FFFFFF;
   transform: translateY(-2px);
-}
-
-.dark .arch-btn-primary {
-  background-color: #FFFFE3;
-  color: #4A4A4A;
-  border-color: #FFFFE3;
-}
-
-.dark .arch-btn-primary:hover {
-  background-color: #6D8196;
-  border-color: #6D8196;
-  color: #FFFFE3;
 }
 
 .arch-btn-secondary {
@@ -173,7 +157,7 @@ body::before {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1.75rem;
-  background-color: transparent;
+  background-color: var(--surface);
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
   font-weight: 500;
@@ -185,15 +169,9 @@ body::before {
 }
 
 .arch-btn-secondary:hover {
-  border-color: #6D8196;
-  color: #6D8196;
-  background-color: var(--surface);
+  border-color: var(--accent-light);
+  background-color: var(--surface-teal);
   transform: translateY(-2px);
-}
-
-.dark .arch-btn-secondary:hover {
-  color: #FFFFE3;
-  border-color: #6D8196;
 }
 
 /* Editorial Animated Underline Link */
@@ -209,7 +187,7 @@ body::before {
   bottom: -2px;
   width: 100%;
   height: 1px;
-  background-color: #6D8196;
+  background-color: var(--accent-light);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -220,7 +198,7 @@ body::before {
   transform-origin: left;
 }
 
-/* ========== Interactive Skill Index Row ========== */
+/* ========== Interactive Skill Matrix Item ========== */
 .skill-index-item {
   position: relative;
   display: flex;
@@ -232,11 +210,12 @@ body::before {
   color: var(--foreground);
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .skill-index-item:hover {
-  border-color: #6D8196;
+  border-color: var(--accent-light);
+  background-color: var(--surface-teal);
   transform: translateX(4px);
 }
 
@@ -249,16 +228,16 @@ input, textarea, select {
   color: var(--input-text) !important;
   background-color: var(--input-bg) !important;
   border: 1px solid var(--input-border) !important;
-  caret-color: #6D8196 !important;
+  caret-color: var(--accent-light) !important;
 }
 
 input::placeholder, textarea::placeholder {
   color: var(--muted) !important;
-  opacity: 0.75 !important;
+  opacity: 0.7 !important;
 }
 
 input:focus, textarea:focus {
-  border-color: #6D8196 !important;
+  border-color: var(--accent-light) !important;
   outline: none !important;
 }
 
@@ -272,7 +251,7 @@ textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
   box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
   transition: background-color 5000s ease-in-out 0s;
-  caret-color: #6D8196 !important;
+  caret-color: var(--accent-light) !important;
 }
 
 /* ========== Section Spacing ========== */

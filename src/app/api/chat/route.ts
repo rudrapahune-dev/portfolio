@@ -297,11 +297,11 @@ Key highlights:
 • **GitHub:** [github.com/rudrapahune-dev](https://github.com/rudrapahune-dev)
 • **Direct Message:** Submit via the contact form on this portfolio!`;
 
-    // Universal Helpful Fallback
+    // Universal Helpful Fallback (honestly discloses when live Gemini inference is unavailable)
     } else {
-      fallbackReply = `I am Rudra's AI assistant. I can answer questions about Rudra's engineering background, projects (like Intervia), skills, and education, as well as general technical questions about programming, backend architectures, AI agents, databases, or computer science concepts.
+      fallbackReply = `*(Live Gemini AI is currently unreachable or rate-limited — replying from Rudra's verified offline portfolio index)*
 
-Feel free to ask me anything—whether it's about Rudra's work or a technical topic you'd like explained!`;
+I can answer questions about Rudra's engineering background, **Intervia**, his technical skills, and education at YCCE Nagpur. Please retry in a moment for live AI responses to general questions.`;
     }
 
     return NextResponse.json({

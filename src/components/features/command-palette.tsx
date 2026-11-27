@@ -247,10 +247,10 @@ export function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -10 }}
             transition={{ duration: 0.15 }}
-            className="relative w-full max-w-xl rounded-none border-2 border-foreground bg-surface text-foreground shadow-[8px_8px_0px_#4A4A4A] overflow-hidden font-sans"
+            className="relative w-full max-w-xl rounded-none border-2 border-foreground bg-surface text-foreground shadow-[8px_8px_0px_#141413] overflow-hidden font-sans"
           >
             {/* Search input */}
-            <div className="flex items-center gap-3 px-5 border-b border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background">
+            <div className="flex items-center gap-3 px-5 border-b border-[#A5A5A5] dark:border-[#A5A5A5]/30 bg-background">
               <Search className="w-4 h-4 text-foreground" />
               <input
                 ref={inputRef}
@@ -264,7 +264,7 @@ export function CommandPalette() {
                 placeholder="Type a command, project, or section..."
                 className="flex-1 py-4 text-sm bg-transparent border-none outline-none font-sans placeholder:text-muted"
               />
-              <kbd className="hidden sm:inline-flex px-2 py-0.5 rounded text-[10px] font-mono text-foreground font-bold bg-background border border-[#CBCBCB] dark:border-[#CBCBCB]/30">
+              <kbd className="hidden sm:inline-flex px-2 py-0.5 rounded text-[10px] font-mono text-foreground font-bold bg-background border border-[#A5A5A5] dark:border-[#A5A5A5]/30">
                 ESC
               </kbd>
             </div>
@@ -310,7 +310,7 @@ export function CommandPalette() {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between px-5 py-2.5 border-t border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-background text-[11px] font-mono text-muted">
+            <div className="flex items-center justify-between px-5 py-2.5 border-t border-[#A5A5A5] dark:border-[#A5A5A5]/30 bg-background text-[11px] font-mono text-muted">
               <span>Use ↑↓ to navigate · Enter to execute</span>
               <span className="flex items-center gap-1 font-bold text-foreground">
                 <Command className="w-3 h-3" />K

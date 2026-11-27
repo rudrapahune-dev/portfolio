@@ -49,7 +49,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding relative border-b border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-[#CBCBCB]/15 dark:bg-[#4A4A4A]/20">
+    <section id="contact" className="section-padding relative border-b border-[var(--border-subtle)] bg-surface/40">
       <div className="container-wide">
         <SectionHeading
           number="06"
@@ -62,7 +62,7 @@ export function Contact() {
           {/* Left Column (5 cols): Editorial Prompt & Direct Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
-              <h3 className="font-heading font-bold text-3xl sm:text-4xl text-foreground tracking-tight leading-[1.08]">
+              <h3 className="font-heading font-bold text-3xl sm:text-4xl text-foreground dark:text-white tracking-tight leading-[1.08]">
                 Let&apos;s build something deliberate.
               </h3>
               <p className="font-sans text-[15px] sm:text-base text-muted leading-relaxed">
@@ -70,8 +70,8 @@ export function Contact() {
               </p>
             </div>
 
-            <div className="border-t border-foreground/15 pt-6 space-y-1 font-mono text-xs sm:text-sm">
-              <span className="text-[11px] uppercase tracking-[0.16em] text-muted block mb-3">
+            <div className="border-t border-[var(--border-subtle)] pt-6 space-y-1 font-mono text-xs sm:text-sm">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--accent-light)] font-semibold block mb-3">
                 Direct Channels
               </span>
 
@@ -79,13 +79,13 @@ export function Contact() {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
+                className="flex items-center justify-between py-3.5 border-b border-[var(--border-subtle)] group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Github className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
+                  <Github className="w-4 h-4 text-muted group-hover:text-[var(--accent-light)] transition-colors" />
                   GitHub
                 </span>
-                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[var(--accent-light)] flex items-center gap-1 transition-colors">
                   @rudrapahune-dev <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
@@ -94,46 +94,45 @@ export function Contact() {
                 href={siteConfig.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
+                className="flex items-center justify-between py-3.5 border-b border-[var(--border-subtle)] group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Linkedin className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
+                  <Linkedin className="w-4 h-4 text-muted group-hover:text-[var(--accent-light)] transition-colors" />
                   LinkedIn
                 </span>
-                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[var(--accent-light)] flex items-center gap-1 transition-colors">
                   Rudra Pahune <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
 
               <a
                 href="mailto:rudrapahune@gmail.com"
-                className="flex items-center justify-between py-3.5 border-b border-foreground/15 group hover:px-2 transition-all"
+                className="flex items-center justify-between py-3.5 border-b border-[var(--border-subtle)] group hover:px-2 transition-all"
               >
                 <span className="flex items-center gap-2.5 font-medium text-foreground">
-                  <Mail className="w-4 h-4 text-muted group-hover:text-[#6D8196] transition-colors" />
+                  <Mail className="w-4 h-4 text-muted group-hover:text-[var(--accent-light)] transition-colors" />
                   Email
                 </span>
-                <span className="text-xs text-muted group-hover:text-[#6D8196] flex items-center gap-1 transition-colors">
+                <span className="text-xs text-muted group-hover:text-[var(--accent-light)] flex items-center gap-1 transition-colors">
                   rudrapahune@gmail.com <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
             </div>
           </div>
 
-          {/* Right Column (7 cols): Tactile Monochrome Contact Form */}
+          {/* Right Column (7 cols): Tactile Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-9 bg-surface border border-foreground/20">
-              <div className="flex items-center justify-between pb-5 mb-6 border-b border-foreground/15">
+            <div className="p-6 sm:p-9 bg-surface border border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between pb-5 mb-6 border-b border-[var(--border-subtle)]">
                 <h4 className="font-heading font-semibold text-lg text-foreground">
                   Direct Dispatch
                 </h4>
-                <span className="font-mono text-[11px] text-[#6D8196] font-semibold uppercase tracking-wider">
+                <span className="font-mono text-[11px] text-[var(--accent-light)] font-semibold uppercase tracking-wider">
                   Resend API
                 </span>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Honeypot anti-bot field */}
                 <div className="hidden" aria-hidden="true" style={{ display: "none" }}>
                   <label htmlFor="website-hp">Website</label>
                   <input
@@ -239,8 +238,8 @@ export function Contact() {
                 </div>
 
                 {status === "success" && (
-                  <div className="p-4 border border-foreground/30 bg-background text-xs font-mono leading-relaxed flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-foreground shrink-0 mt-0.5" />
+                  <div className="p-4 border border-[#5F2E1B] bg-background text-xs font-mono leading-relaxed flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-light)] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-foreground">Message Dispatched</p>
                       <p className="text-muted mt-0.5">{feedbackMessage}</p>
@@ -249,7 +248,7 @@ export function Contact() {
                 )}
 
                 {status === "error" && (
-                  <div className="p-4 border border-foreground bg-background text-xs font-mono leading-relaxed space-y-2">
+                  <div className="p-4 border border-[#5F2E1B] bg-background text-xs font-mono leading-relaxed space-y-2">
                     <p className="font-semibold text-foreground">Transmission Notice:</p>
                     <p className="text-muted">{feedbackMessage}</p>
                     <a

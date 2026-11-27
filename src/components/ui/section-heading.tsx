@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { clipRevealUp, blurToSharp, hairlineDraw, editorialEase, viewportOnce } from "@/lib/motion";
 
 interface SectionHeadingProps {
   label?: string;
@@ -27,21 +28,21 @@ export function SectionHeading({
         <div className="overflow-hidden">
           {displayLabel && (
             <motion.span
-              initial={{ opacity: 0, x: -12 }}
+              initial={{ opacity: 0, x: -10 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#6D8196] font-semibold block mb-2.5"
+              viewport={viewportOnce}
+              transition={{ duration: 0.45, ease: editorialEase }}
+              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[var(--accent-light)] font-medium block mb-2.5"
             >
               {displayLabel}
             </motion.span>
           )}
           <motion.h2
-            initial={{ clipPath: "inset(0 0 100% 0)", y: 18, opacity: 0 }}
-            whileInView={{ clipPath: "inset(0 0 0% 0)", y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] leading-[1.02] text-foreground"
+            variants={clipRevealUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="font-heading font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.035em] leading-[1.03] text-foreground"
           >
             {title}
           </motion.h2>
@@ -49,10 +50,10 @@ export function SectionHeading({
 
         {description && (
           <motion.p
-            initial={{ opacity: 0, filter: "blur(4px)" }}
-            whileInView={{ opacity: 1, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            variants={blurToSharp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
             className="text-muted text-sm sm:text-[15px] max-w-md font-sans leading-relaxed md:text-right"
           >
             {description}
@@ -60,13 +61,12 @@ export function SectionHeading({
         )}
       </div>
 
-      {/* Animated Stone Hairline Rule */}
       <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full h-px bg-[#CBCBCB] dark:bg-[#CBCBCB]/30 origin-left"
+        variants={hairlineDraw}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="w-full h-px bg-[var(--border-subtle)] origin-left"
       />
     </div>
   );

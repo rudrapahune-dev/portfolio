@@ -47,8 +47,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFE3" },
-    { media: "(prefers-color-scheme: dark)", color: "#4A4A4A" },
+    { media: "(prefers-color-scheme: dark)", color: "#020403" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F2ED" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -62,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="light"
+      className="dark"
       suppressHydrationWarning
     >
       <head>

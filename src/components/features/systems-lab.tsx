@@ -406,7 +406,7 @@ export function SystemsLab() {
   };
 
   return (
-    <section id="architecture" className="section-padding relative border-b border-foreground/15">
+    <section id="architecture" className="section-padding relative border-b border-[var(--border-subtle)]">
       {/* Preserve #terminal anchor for smooth scrolling */}
       <div id="terminal" className="sr-only" aria-hidden="true" />
 
@@ -420,13 +420,13 @@ export function SystemsLab() {
 
         {/* Mode Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="inline-flex border border-[#CBCBCB] dark:border-[#CBCBCB]/30 bg-surface p-1">
+          <div className="inline-flex border border-[#A5A5A5] dark:border-[#A5A5A5]/30 bg-surface p-1">
             <button
               onClick={() => setActiveTab("architecture")}
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer",
                 activeTab === "architecture"
-                  ? "bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#6D8196] dark:text-[#FFFFE3] font-medium"
+                  ? "bg-[#141413] text-[#F4F2ED] dark:bg-[#5F2E1B] dark:text-[#F4F2ED] font-medium"
                   : "text-muted hover:text-foreground"
               )}
             >
@@ -438,7 +438,7 @@ export function SystemsLab() {
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer",
                 activeTab === "terminal"
-                  ? "bg-[#4A4A4A] text-[#FFFFE3] dark:bg-[#6D8196] dark:text-[#FFFFE3] font-medium"
+                  ? "bg-[#141413] text-[#F4F2ED] dark:bg-[#5F2E1B] dark:text-[#F4F2ED] font-medium"
                   : "text-muted hover:text-foreground"
               )}
             >
@@ -456,10 +456,10 @@ export function SystemsLab() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="border border-foreground/20 bg-surface"
+              className="border border-[var(--border-subtle)] bg-surface"
             >
               {/* Scenario Selector Bar */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 sm:p-5 border-b border-foreground/15 bg-background/50">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 sm:p-5 border-b border-[var(--border-subtle)] bg-background/50">
                 <div className="flex flex-wrap gap-2">
                   {scenarios.map((s) => (
                     <button
@@ -469,7 +469,7 @@ export function SystemsLab() {
                         "px-3.5 py-2 font-mono text-xs transition-colors border cursor-pointer",
                         activeScenarioId === s.id
                           ? "bg-foreground text-background border-foreground"
-                          : "bg-surface text-muted border-foreground/15 hover:text-foreground hover:border-foreground/40"
+                          : "bg-surface text-muted border-[var(--border-subtle)] hover:text-foreground hover:border-foreground/40"
                       )}
                     >
                       {s.name}
@@ -481,7 +481,7 @@ export function SystemsLab() {
                   <button
                     onClick={runSimulation}
                     disabled={isSimulating}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#6D8196] text-[#FFFFE3] font-mono text-xs uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#5F2E1B] text-[#F4F2ED] font-mono text-xs uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>{isSimulating ? "Tracing..." : "Simulate Flow"}</span>
@@ -489,7 +489,7 @@ export function SystemsLab() {
                   {telemetryLogs.length > 0 && !isSimulating && (
                     <button
                       onClick={() => setTelemetryLogs([])}
-                      className="p-2 border border-foreground/20 text-muted hover:text-foreground cursor-pointer"
+                      className="p-2 border border-[var(--border-subtle)] text-muted hover:text-foreground cursor-pointer"
                       aria-label="Reset trace"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -512,8 +512,8 @@ export function SystemsLab() {
                         className={cn(
                           "text-left p-5 border transition-all duration-200 cursor-pointer relative",
                           isSelected || isPulsing
-                            ? "border-[#4A4A4A] bg-[#4A4A4A] text-[#FFFFE3] dark:border-[#6D8196]"
-                            : "border-[#CBCBCB] dark:border-[#CBCBCB]/25 bg-background hover:border-[#6D8196] text-foreground"
+                            ? "border-[#141413] bg-[#141413] text-[#F4F2ED] dark:border-[#5F2E1B]"
+                            : "border-[#A5A5A5] dark:border-[#A5A5A5]/25 bg-background hover:border-[#5F2E1B] text-foreground"
                         )}
                       >
                         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest mb-3 opacity-70">
@@ -531,7 +531,7 @@ export function SystemsLab() {
                 </div>
 
                 {/* Selected Node Specification + Telemetry */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-foreground/15">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-[var(--border-subtle)]">
                   <div className="lg:col-span-7 space-y-3">
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted block">
                       Node Specification — {activeStep.label}
@@ -546,20 +546,20 @@ export function SystemsLab() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 bg-[#4A4A4A] text-[#FFFFE3] p-4 font-mono text-[11px] min-h-[120px] flex flex-col justify-between">
-                    <div className="flex items-center justify-between border-b border-[#CBCBCB]/25 pb-2 mb-2 text-[#CBCBCB] uppercase tracking-wider text-[10px]">
+                  <div className="lg:col-span-5 bg-[#141413] text-[#F4F2ED] p-4 font-mono text-[11px] min-h-[120px] flex flex-col justify-between">
+                    <div className="flex items-center justify-between border-b border-[#A5A5A5]/25 pb-2 mb-2 text-[#A5A5A5] uppercase tracking-wider text-[10px]">
                       <span className="flex items-center gap-1.5">
-                        <Activity className="w-3 h-3 text-[#6D8196]" />
+                        <Activity className="w-3 h-3 text-[#5F2E1B]" />
                         Execution Trace
                       </span>
                       <span>{isSimulating ? "RUNNING" : "READY"}</span>
                     </div>
                     <div className="space-y-1 max-h-28 overflow-y-auto">
                       {telemetryLogs.length === 0 ? (
-                        <p className="text-[#CBCBCB]/80">Click &ldquo;Simulate Flow&rdquo; to trace execution latency across nodes.</p>
+                        <p className="text-[#A5A5A5]/80">Click &ldquo;Simulate Flow&rdquo; to trace execution latency across nodes.</p>
                       ) : (
                         telemetryLogs.map((log, i) => (
-                          <div key={i} className="text-[#FFFFE3]/90 leading-relaxed">
+                          <div key={i} className="text-[#F4F2ED]/90 leading-relaxed">
                             {log}
                           </div>
                         ))
@@ -577,10 +577,10 @@ export function SystemsLab() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => inputRef.current?.focus()}
-              className="bg-[#4A4A4A] text-[#FFFFE3] border border-[#4A4A4A] dark:border-[#CBCBCB]/30 font-mono text-xs sm:text-sm"
+              className="bg-[#141413] text-[#F4F2ED] border border-[#141413] dark:border-[#A5A5A5]/30 font-mono text-xs sm:text-sm"
             >
               {/* Terminal Top Bar */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#CBCBCB]/25 text-[11px] text-[#CBCBCB]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-[#A5A5A5]/25 text-[11px] text-[#A5A5A5]">
                 <span>rudra@portfolio — bash</span>
                 <div className="flex items-center gap-3">
                   <button onClick={() => handleCommand("help")} className="hover:text-white underline cursor-pointer">
